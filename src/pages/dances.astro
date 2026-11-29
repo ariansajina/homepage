@@ -59,7 +59,6 @@ const backdrop = media("dances/backdrop.png");
 
   <dialog class="dov" aria-label="video" data-dance-dialog>
     <div class="dovbar">
-      <span data-dance-label></span>
       <button class="dovclose" type="button" data-dance-close>
         close
       </button>
@@ -176,7 +175,7 @@ const backdrop = media("dances/backdrop.png");
     right: 0;
     z-index: 1;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     padding: 16px 24px;
     font-family: var(--sans);
@@ -198,9 +197,9 @@ const backdrop = media("dances/backdrop.png");
     color: #fff;
     cursor: pointer;
   }
+  .dovclose:focus,
   .dovclose:focus-visible {
-    outline: 1px solid #fff;
-    outline-offset: 2px;
+    outline: none;
   }
   /* The grid, with the photo centred underneath it. */
   .dlayout {

@@ -9,14 +9,12 @@ function setup() {
   if (!dialog) return;
   const video = dialog.querySelector<HTMLVideoElement>("[data-dance-video]")!;
   const empty = dialog.querySelector<HTMLElement>("[data-dance-empty]")!;
-  const label = dialog.querySelector<HTMLElement>("[data-dance-label]")!;
 
   const exitFullscreen = () => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   };
 
   const open = (d: Dance) => {
-    label.textContent = `${d.title} · ${d.length}`;
     dialog.setAttribute("aria-label", d.title);
     const has = !!d.video;
     video.hidden = !has;
