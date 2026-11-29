@@ -1,41 +1,72 @@
 # Dances: short videos in a 4-column grid. video/poster = keys in the R2 bucket.
-- id: dance-01
-  title: ""
-  length: "0:41"
-  video: "dances/dance-01.mp4"
-  poster: "dances/dance-01-poster.jpg"
-- id: dance-02
-  title: "IMG_0327"
-  length: "0:26"
-  video: "dances/dance-02.mp4"
-  poster: "dances/dance-02-poster.jpg"
-- id: dance-03
-  title: "IMG_1497"
-  length: "0:42"
-  video: "dances/dance-03.mp4"
-  poster: "dances/dance-03-poster.jpg"
-- id: dance-04
-  title: "IMG_1718"
-  length: "0:39"
-  video: "dances/dance-04.mp4"
-  poster: "dances/dance-04-poster.jpg"
-- id: dance-05
-  title: "95baea8dc92848d99d89068d94abbd30"
-  length: "0:31"
-  video: "dances/dance-05.mp4"
-  poster: "dances/dance-05-poster.jpg"
-- id: dance-06
-  title: "IMG_7802"
-  length: "1:24"
-  video: "dances/dance-06.mp4"
-  poster: "dances/dance-06-poster.jpg"
-- id: dance-07
-  title: "IMG_2414 2"
-  length: "0:34"
-  video: "dances/dance-07.mp4"
-  poster: "dances/dance-07-poster.jpg"
-- id: dance-08
-  title: "IMG_2745 3"
+# Oldest first (by file creation date).
+- id: kite
+  title: "Kite"
+  length: "2:25"
+  video: "dances/kite.mp4"
+  poster: "dances/kite-poster.jpg"
+- id: uffa
+  title: "Uffa"
+  length: "0:50"
+  video: "dances/uffa.mp4"
+  poster: "dances/uffa-poster.jpg"
+- id: gil
+  title: "Gil"
+  length: "2:00"
+  video: "dances/gil.mp4"
+  poster: "dances/gil-poster.jpg"
+- id: home-2
+  title: "Home 2"
+  length: "0:55"
+  video: "dances/home-2.mp4"
+  poster: "dances/home-2-poster.jpg"
+- id: home-1
+  title: "Home 1"
+  length: "0:59"
+  video: "dances/home-1.mp4"
+  poster: "dances/home-1-poster.jpg"
+- id: uffa-1
+  title: "Uffa 1"
+  length: "0:48"
+  video: "dances/uffa-1.mp4"
+  poster: "dances/uffa-1-poster.jpg"
+- id: uffa-2
+  title: "Uffa 2"
   length: "0:45"
-  video: "dances/dance-08.mp4"
-  poster: "dances/dance-08-poster.jpg"
+  video: "dances/uffa-2.mp4"
+  poster: "dances/uffa-2-poster.jpg"
+- id: kokocee
+  title: "Kokocee"
+  length: "0:36"
+  video: "dances/kokocee.mp4"
+  poster: "dances/kokocee-poster.jpg"
+- id: tingvej
+  title: "Tingvej"
+  length: "1:21"
+  video: "dances/tingvej.mp4"
+  poster: "dances/tingvej-poster.jpg"
+- id: gathering-oslo-2023
+  title: "Gathering Oslo 2023"
+  length: "0:50"
+  video: "dances/gathering-oslo-2023.mp4"
+  poster: "dances/gathering-oslo-2023-poster.jpg"
+- id: home-3
+  title: "Home 3"
+  length: "0:59"
+  video: "dances/home-3.mp4"
+  poster: "dances/home-3-poster.jpg"
+- id: sankofa-outta-space
+  title: "Sankofa Outta Space"
+  length: "0:39"
+  video: "dances/sankofa-outta-space.mp4"
+  poster: "dances/sankofa-outta-space-poster.jpg"
+- id: gathering-oslo-2025
+  title: "Gathering Oslo 2025"
+  length: "0:25"
+  video: "dances/gathering-oslo-2025.mp4"
+  poster: "dances/gathering-oslo-2025-poster.jpg"
+- id: school
+  title: "School"
+  length: "3:22"
+  video: "dances/school.mp4"
+  poster: "dances/school-poster.jpg"
