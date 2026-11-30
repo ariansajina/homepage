@@ -32,10 +32,7 @@ const kinds = conversationKinds.filter((k) => items.some((it) => it.kind === k))
 const filters = kinds.length > 1 ? ["all", ...kinds] : [];
 ---
 
-<Sub
-  title="Conversations"
-  description="Books, films, podcasts and pages that come up in conversation with Arian Šajina."
->
+<Sub title="Conversations" description="Arian's conversations">
   <div class="view top">
     <div class="side" data-shelf={JSON.stringify({ pageSize: PAGE_SIZE })}>
       {filters.length > 0 && (
