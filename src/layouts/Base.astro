@@ -24,7 +24,7 @@ interface Props {
 const NAME = "Arian Šajina";
 const {
   title,
-  description = "Arian Šajina — dancer, breaker and programmer based in Copenhagen.",
+  description = "Arian Šajina, Croatian dancer and performer based in Copenhagen.",
   image,
   noindex = false,
 } = Astro.props;
@@ -50,7 +50,7 @@ const personJsonLd =
         name: NAME,
         url: new URL("/", Astro.site).href,
         image: absolute(DEFAULT_IMAGE),
-        jobTitle: "Dancer",
+        jobTitle: "Dancer and performer",
         homeLocation: { "@type": "Place", name: "Copenhagen" },
         ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
       })
