@@ -64,7 +64,7 @@ Inside a letter, media goes in the Markdown as HTML, e.g.
 A letter's `cover` takes `type` (`image` or `video`), `src` (R2 key), `alt`, and optionally
 `caption`. For an image, also give its pixel `width` and `height`, so the text doesn't
 jump when it loads. An image cover is also the letter's picture in link previews; every
-other page uses `about/arian.jpg`.
+other page uses `about/arian.png` (the portrait on the About page)`.
 
 ## Editing with the CMS
 
