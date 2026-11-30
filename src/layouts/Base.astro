@@ -37,6 +37,24 @@ const shareImage = absolute(image || DEFAULT_IMAGE);
 const card = image ? "summary_large_image" : "summary";
 const fullTitle = title ? `${title} · ${NAME}` : NAME;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+
+// Structured data for search engines (never shown on the page): tells Google that this
+// site is the homepage of the person "Arian Šajina". Landing page only. Add profile URLs
+// (Instagram, Vimeo, ...) to SAME_AS so Google can connect them to this site.
+const SAME_AS: string[] = [];
+const personJsonLd =
+  Astro.site && Astro.url.pathname === "/" && !noindex
+    ? JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: NAME,
+        url: new URL("/", Astro.site).href,
+        image: absolute(DEFAULT_IMAGE),
+        jobTitle: "Dancer",
+        homeLocation: { "@type": "Place", name: "Copenhagen" },
+        ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
+      })
+    : undefined;
 ---
 
 <!doctype html>
@@ -55,6 +73,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={shareImage} />
     <meta name="twitter:card" content={card} />
+    {personJsonLd && <script type="application/ld+json" set:html={personJsonLd} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <ClientRouter fallback="swap" />
     {/* Inline and in the head so it is listening before any <img> can fail; the document
