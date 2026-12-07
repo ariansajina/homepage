@@ -35,7 +35,8 @@ const DEFAULT_IMAGE = media("about/arian.png");
 const absolute = (url: string) => (Astro.site ? new URL(url, Astro.site).href : url);
 const shareImage = absolute(image || DEFAULT_IMAGE);
 const card = image ? "summary_large_image" : "summary";
-const fullTitle = title ? `${title} · ${NAME}` : NAME;
+// The tab always shows just the name, whichever page.
+const fullTitle = "arian šajina";
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 
 // Structured data for search engines (never shown on the page): tells Google that this
@@ -74,7 +75,7 @@ const personJsonLd =
     <meta property="og:image" content={shareImage} />
     <meta name="twitter:card" content={card} />
     {personJsonLd && <script type="application/ld+json" set:html={personJsonLd} />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
     <ClientRouter fallback="swap" />
     {/* Inline and in the head so it is listening before any <img> can fail; the document
         survives client-router swaps, so this runs once and covers every page. */}

@@ -16,12 +16,12 @@ fi
 
 # 1. No media in git. Look at staged files and at every not-ignored file in the tree, so
 #    `git add -A && git commit` is caught too. Media belongs in public/media/ (ignored)
-#    and on R2. The coastline mask (and the SVG favicon) are the only committed images.
+#    and on R2. The coastline mask (and the favicon) are the only committed images.
 media=$(
   { git diff --cached --name-only --diff-filter=AM; git ls-files --others --exclude-standard; } |
     sort -u |
     grep -iE '\.(mp4|webm|mov|m4v|mkv|mp3|wav|m4a|aac|ogg|flac|jpe?g|heic|gif|webp|avif|png|zip)$' |
-    grep -vE '^public/landing/coast-mask\.png$' || true
+    grep -vE '^public/(landing/coast-mask|favicon)\.png$' || true
 )
 if [ -n "$media" ]; then
   echo "Refusing to commit media files (they belong in public/media/ and on R2):" >&2
