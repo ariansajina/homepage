@@ -8,6 +8,7 @@ credits:
   - { role: dancer, name: Arian Šajina }
   - { role: music, name: Darja Janošević }
   - { role: photography, name: Medina Rešić }
+  - { role: production, name: Nika Janković Disney }
 shows:
   - { when: 11 Jul 2020, where: "Craft Choreography (online)" } 
   - { when: 5 Oct 2018, where: "You Better Move, Dansmakers, Amsterdam" } 
@@ -26,3 +27,4 @@ How can the body keep transforming into a series of fairytale-like creatures? Th
 
 Starting from Arian's breaking vocabulary, they explore broken down shapes which come to life as discrete non-anthropomorphic characters. The perspectives of both performer and audience are shifted to explore the possibilities of a storytelling body.
 
+Duration: 10-20 minutes
