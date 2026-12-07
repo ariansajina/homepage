@@ -2,6 +2,7 @@
 title: B-Urban Jam
 year: "2016"
 date: 2016-01-01
+link: { href: "https://www.youtube.com/watch?v=A_T5yFbSVp8", label: recap by Cats Claw Crew }
 photos:
   - src: works/b-urban-jam-1.jpg
     width: 960
@@ -20,10 +21,8 @@ Everyone did a bit of everything; even nonnas pitched in on occasion. My main re
 
 Over the few years that I was involved, we increasingly chose to pay for travel and put the breakers first. Overall, we started with a seated audience watching two crews battle for a set time before judges called the decision. We ended with only invited crews jamming in the space: the audience circling them, peering over shoulders to see into the cypher, crews entering battles when they wanted, for as long as they wanted, all flowing into the afterparty.
 
-In retrospect, this was my first choreographic work, though I didn't think of it as such at the time. The score was: 
+In retrospect, this was my first choreographic work, though I didn't think of it as such at the time. The score was:
 
 >We jam. Each crew gets a hand towel that one person keeps visibly tucked in their pants at all times. When two breakers wearing towels enter a call-out, the two crews gather and the cypher becomes a crew battle, open end. When it finishes, the battle dissolves back into a cypher or altogether, and breakers find or form new cyphers.
 
 Shout out Atomic for hosting, Woo-D for DJing, and Daria for being the best direktorica. Shout out to all the crews.
-
-Here is a [_recap_](https://www.youtube.com/watch?v=A_T5yFbSVp8) of one of the earlier years by Cats Claw Crew from Poland.
