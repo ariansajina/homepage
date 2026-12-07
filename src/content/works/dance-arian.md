@@ -10,8 +10,8 @@ credits:
   - { role: photography, name: Medina Rešić }
   - { role: production, name: Nika Janković Disney }
 shows:
-  - { when: 11 Jul 2020, where: "Craft Choreography (online)" } 
-  - { when: 5 Oct 2018, where: "You Better Move, Dansmakers, Amsterdam" } 
+  - { when: 11 Jul 2020, where: "Craft Choreography (online)" }
+  - { when: 5 Oct 2018, where: "You Better Move, Dansmakers, Amsterdam" }
   - { when: 24 Sep 2018, where: "Dance Flavours, Theater aan de Rijn, Arnhem" } # Dance Flavours #9
   - { when: 18 May 2018, where: "Streetforma, Zagreb" }
 photos:
