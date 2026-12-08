@@ -4,7 +4,7 @@ year: "2025"
 date: 2025-05-15
 credits:
   - { role: concept, name: "Nika Janković Disney, in collaboration with Arian Šajina" }
-  - { role: choreography, name: Nika Disney }
+  - { role: choreography, name: Nika Janković Disney }
   - { role: dancers, name: "Arian Šajina, Ema Janković Bates" }
   - { role: sound counsel, name: Carlos Andres Fagin }
   - { role: dramaturgy, name: Andrea Gotovina }
