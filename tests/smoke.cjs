@@ -242,14 +242,12 @@ async function main() {
       await page.close();
     });
 
-    await check("top bar: 'home' never points at the current page", async () => {
+    await check("top bar: 'home' points at the landing page", async () => {
       const page = await desktop.newPage();
       watch(page);
-      for (let i = 0; i < 5; i++) {
-        await page.goto(`${BASE}/works/sprezzatura/`, { waitUntil: "load" });
-        const href = await page.$eval("[data-home]", (a) => new URL(a.href).pathname);
-        expect(href !== "/works/sprezzatura/", "home points at the current page");
-      }
+      await page.goto(`${BASE}/works/sprezzatura/`, { waitUntil: "load" });
+      const href = await page.$eval("[data-home]", (a) => new URL(a.href).pathname);
+      expect(href === "/", `home points at ${href}`);
       await page.close();
     });
 

@@ -1,8 +1,7 @@
 ---
 // Top bar on every sub page: a "back" link (whose wording changes on every page view)
-// and, one level deeper, a "home" link that goes to a random page.
+// and, one level deeper, a "home" link that goes to the landing page.
 // Behaviour: src/scripts/topbar.ts.
-import { allRoutes } from "../lib/routes";
 
 interface Props {
   back: string;
@@ -12,10 +11,9 @@ interface Props {
 }
 
 const { back, backText, showHome = false } = Astro.props;
-const routes = await allRoutes();
 ---
 
-<nav class="topbar" aria-label="Site" data-routes={JSON.stringify(routes)}>
+<nav class="topbar" aria-label="Site">
   <a class="lnk" href={back} data-back={backText ? undefined : ""}>
     {backText ?? "back"}
   </a>

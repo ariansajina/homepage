@@ -76,8 +76,7 @@ already there.
   dances, tracks, upcoming and conversations are YAML in `src/data/`.
 - `src/lib/media.ts`: the only place that turns an R2 key into a URL (`PUBLIC_MEDIA_URL`,
   or `/media` in local dev → `public/media/`).
-- `src/lib/content.ts`: sorted works/letters, date formatting. `src/lib/routes.ts`: every
-  route (used by the top bar's random "home").
+- `src/lib/content.ts`: sorted works/letters, date formatting.
 - `public/landing/coast-mask.png`: the coastline mask (committed; see below).
 - `tests/`: `stain-model.test.ts` (unit tests, `npm test`) and `smoke.cjs` (browser
   smoke test, `npm run test:smoke`).

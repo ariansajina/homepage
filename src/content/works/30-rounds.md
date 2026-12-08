@@ -6,12 +6,18 @@ link: { href: "https://www.hautscene.dk/en/events/in-process-30-rounds", label: 
 credits:
   - { role: author, name: Arian Šajina }
   - { role: choreography assistant, name: Marco Payer }
-  - { role: dancers, name: "Tunde Ade, Dung Chinh Nguyen (Slowz), Connor Gribben (Gribz), Ivan Borna Jukić (Gubash), Marco Payer (Mellow), Arian Šajina" }
+  - {
+      role: dancers,
+      name: "Tunde Ade, Dung Chinh Nguyen (Slowz), Connor Gribben (Gribz), Ivan Borna Jukić (Gubash), Marco Payer (Mellow), Arian Šajina",
+    }
   - { role: counsel, name: Tijana Mišković }
   - { role: photography, name: Sara Jordan }
   - { role: documentation, name: Robertas Sahakyan }
 shows:
-  - { when: Jan 2027, where: "Tid i Rum residency at Udvinklingsplatformen for Scenekunst, Copenhagen" }
+  - {
+      when: Jan 2027,
+      where: "Tid i Rum residency at Udvinklingsplatformen for Scenekunst, Copenhagen",
+    }
   - { when: Sep 2026, where: "IN PROCESS residency at HAUT, Copenhagen" }
 photos:
   - src: works/30-rounds-1.jpg
