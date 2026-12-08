@@ -5,14 +5,14 @@ date: 2026-09-01
 link: { href: "https://www.hautscene.dk/en/events/in-process-30-rounds", label: hautscene.dk }
 credits:
   - { role: author, name: Arian Šajina }
-  - { role: assistant, name: Marco Payer }
+  - { role: choreography assistant, name: Marco Payer }
   - { role: dancers, name: "Tunde Ade, Dung Chinh Nguyen (Slowz), Connor Gribben (Gribz), Ivan Borna Jukić (Gubash), Marco Payer (Mellow), Arian Šajina" }
-  - { role: artistic counsel, name: Tijana Mišković }
+  - { role: counsel, name: Tijana Mišković }
   - { role: photography, name: Sara Jordan }
-  - { role: video, name: Robertas Sahakyan }
+  - { role: documentation, name: Robertas Sahakyan }
 shows:
-  - { when: Jan 2027, where: "Tid i Rum residency at Udvinklingsplatformen for Scenekunst, Copenhagen (worksharing)" }
-  - { when: Sep 2026, where: "IN PROCESS residency at HAUT, Copenhagen (worksharing)" }
+  - { when: Jan 2027, where: "Tid i Rum residency at Udvinklingsplatformen for Scenekunst, Copenhagen" }
+  - { when: Sep 2026, where: "IN PROCESS residency at HAUT, Copenhagen" }
 photos:
   - src: works/30-rounds-1.jpg
     width: 1144
@@ -52,12 +52,12 @@ photos:
     height: 1333
 ---
 
-In Process two-week research residency at HAUT, Copenhagen: my first author work, made together with four invited artists, all breakers older than thirty (Marco Payer, Tunde Ade, Dung Chinh Nguyen aka Slowz and Connor Gribben), and curator Tijana Mišković.
+30 rounds is a phenomenon in breaking where, upon turning 30, a breaker dances 30 consecutive rounds in a cypher.
 
-_30 rounds_ is an emerging ritual in breaking. A breaker turning thirty battles peers in thirty consecutive improvised exchanges of about half a minute each, a rite of passage towards eldership. The narrative of ageing in breaking is still being written, so I ask what a deepening practice can mean as the body's range of motion and strain contract.
+A round is a physically intense impovised dance phrase lasting about half a minute, and repetition is taboo. Therefore completing 30 rounds demonstrates maturity of practice. My own timeline in breaking led me to frame 30 rounds as a rite of passage into eldership, which naturally opens an investigation into aging, community, lineage, migration, adversity, and masculinity. I also recognised it as a format for developing a compositional and performance language native to breaking — a response to breaking being appropriated both by the entertainment industry and by established disciplines such as contemporary dance.
 
-At HAUT I treat preparing for this rite as an experimental process, with the studio as both practice space and stage laboratory. Tijana helps with the transcultural dimension of the work, in particular the link between Denmark and the former Yugoslavia.
+My theoretical point of departure is Arnold van Gennep's The Rites of Passage (1909), which established the term and proposed it as a universal human phenomenon, together with Ronald L. Grimes's Deeply into the Bone: Re-Inventing Rites of Passage (2000), which connects the absence of meaningful communal rites in (post-)industrial societies to individual feelings of isolation and disorientation. Through this lens, 30 rounds becomes a spontaneous attempt to re-invent a rite of passage inside an urban subculture.
 
-The residency ended with a worksharing on 3 September 2026. The research continues at [Udviklingsplatformen](https://www.udviklingsplatformen.dk/en/kom-til-worksharings-hos-up), where I adapt the material for a single dancer, together with Marco Payer, and test how a cypher can work as a performance space with one dancer.
+The initial research was supported by HAUT with a two-week IN PROCESS research residency in late summer 2026. At [HAUT](https://www.hautscene.dk/en/events/in-process-30-rounds) I was joined by five other breakers and we treated the studio as both practice spot and laboratory. We researched what a round is and what surfaces during durational performances of rounds, as well what choreographic choices are available when 30 rounds is framed as a rite of pasage. We tested three scores developed during the residency at a worksharing with an audience.
 
-Supported by the Bikuben Foundation and the Danish Arts Foundation.
+The research is set to continue at [Udviklingsplatformen](https://www.udviklingsplatformen.dk/en/kom-til-worksharings-hos-up) in january 2027, where I work with on adapting the material from the first residency for a solo work. Marco Payer will again join to assist me with dramaturgy.
