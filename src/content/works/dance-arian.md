@@ -2,7 +2,8 @@
 title: Dance, Arian!
 year: "2018"
 date: 2018-05-18
-link: { href: "https://youtu.be/QgttqB-MKJQ?si=JHCAikYdivA1cJLI", label: trailer }
+links:
+  - { href: "https://youtu.be/QgttqB-MKJQ?si=JHCAikYdivA1cJLI", label: trailer }
 credits:
   - { role: choreography, name: Nika Janković Disney }
   - { role: dancer, name: Arian Šajina }

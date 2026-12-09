@@ -2,7 +2,8 @@
 title: 30 rounds
 year: "2026"
 date: 2026-09-01
-link: { href: "https://www.hautscene.dk/en/events/in-process-30-rounds", label: hautscene.dk }
+links:
+  - { href: "https://www.hautscene.dk/en/events/in-process-30-rounds", label: hautscene.dk }
 credits:
   - { role: author, name: Arian Šajina }
   - { role: dramaturgy, name: Marco Payer }

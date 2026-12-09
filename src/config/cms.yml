@@ -61,10 +61,14 @@ collections:
         type: date
         format: YYYY-MM-DD
         hint: Earliest date of the work. Works are listed newest first by this date.
-      - name: link
-        label: Link
-        widget: object
+      - name: links
+        label: Elsewhere (links)
+        label_singular: link
+        widget: list
         required: false
+        collapsed: auto
+        summary: "{{label}}"
+        hint: Outside links (trailer, venue, press), shown in this order.
         fields:
           - { name: href, label: URL, widget: string, type: url }
           - { name: label, label: Label, widget: string }
