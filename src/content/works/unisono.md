@@ -2,7 +2,8 @@
 title: Unisono
 year: "2023"
 date: 2023-02-18
-link: { href: "https://youtu.be/wfMxonb4Elk?si=uGkJN2GCeN0ZxryJ", label: trailer }
+links:
+  - { href: "https://youtu.be/wfMxonb4Elk?si=uGkJN2GCeN0ZxryJ", label: trailer }
 credits:
   - { role: "choreography, concept", name: Nika Janković Disney }
   - { role: "performance, narration", name: Arian Šajina }

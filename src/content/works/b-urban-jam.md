@@ -2,7 +2,8 @@
 title: B-Urban Jam
 year: "2016"
 date: 2016-01-01
-link: { href: "https://www.youtube.com/watch?v=A_T5yFbSVp8", label: recap by Cats Claw Crew }
+links:
+  - { href: "https://www.youtube.com/watch?v=A_T5yFbSVp8", label: recap by Cats Claw Crew }
 photos:
   - src: works/b-urban-jam-1.jpg
     width: 960
