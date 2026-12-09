@@ -86,13 +86,6 @@ if (row.length) {
           ))}
         </div>
       )}
-      {w.link && (
-        <p class="txt link">
-          <a href={w.link.href} target="_blank" rel="noopener">
-            {w.link.label}
-          </a>
-        </p>
-      )}
       {w.shows.length > 0 && (
         <dl class="rows shows">
           {w.shows.map((r) => (
@@ -112,6 +105,24 @@ if (row.length) {
             </div>
           ))}
         </dl>
+      )}
+      {w.links.length > 0 && (
+        <aside class="elsewhere" aria-labelledby="elsewhere-h">
+          <h2 id="elsewhere-h">elsewhere</h2>
+          <ul>
+            {w.links.map((l) => (
+              <li>
+                <a href={l.href} target="_blank" rel="noopener">
+                  <span class="label">{l.label}</span>
+                  <svg class="arrow" viewBox="0 0 10 10" aria-hidden="true">
+                    <path d="M2 8 8 2M3.5 2H8v4.5" />
+                  </svg>
+                  <span class="visually-hidden">(opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
       )}
     </article>
   </div>
@@ -199,8 +210,49 @@ if (row.length) {
     font-size: 15px;
     color: var(--muted);
   }
-  .link {
-    margin: 0.6em 0 0;
+  /* Elsewhere: outside links, as one more row under the credits. */
+  .elsewhere {
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr);
+    column-gap: 1em;
+    margin-top: 1.6em;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .elsewhere h2 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .elsewhere ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .elsewhere a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4em;
+  }
+  .elsewhere .arrow {
+    flex: none;
+    width: 0.62em;
+    height: 0.62em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    transition: translate 0.2s var(--ease);
+  }
+  @media (hover: hover) {
+    .elsewhere a:hover .arrow {
+      translate: 0.12em -0.12em;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .elsewhere .arrow {
+      transition: none;
+    }
   }
   .rows {
     margin: 1.6em 0 0;

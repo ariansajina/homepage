@@ -29,7 +29,8 @@ credits:
   - { role: residency support, name: "Festspielhaus St. Pölten, Szene Salzburg" }
   - { role: funded by, name: "Stadt Wien, BMKÖS, Stadt Salzburg, Land Salzburg, Land Kärnten" }
   - { role: co-produced by, name: "BRUT, Szene Salzburg, Kulturverein Hungry Sharks Wien" }
-link: { href: "https://www.hungrysharks.at/beton-brut-about", label: hungrysharks.at }
+links:
+  - { href: "https://www.hungrysharks.at/beton-brut-about", label: hungrysharks.at }
 shows:
   - { when: 1 Jun 2023, where: "VENTIL, Klagenfurt (site-specific)" }
   - { when: 10 Jun 2023, where: "URB festival, Helsinki" }

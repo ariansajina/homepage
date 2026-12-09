@@ -11,7 +11,8 @@ const works = defineCollection({
     title: z.string(),
     year: z.string(),
     date: z.coerce.date(),
-    link: z.object({ href: z.url(), label: z.string() }).optional(),
+    // "Elsewhere": outside links, listed in this order under the text.
+    links: z.array(z.object({ href: z.url(), label: z.string() })).default([]),
     credits: z.array(z.object({ role: z.string(), name: z.string() })).default([]),
     shows: z.array(z.object({ when: z.string(), where: z.string() })).default([]),
     // Photos: R2 keys (or full URLs); the first is the cover. Width and height are the
