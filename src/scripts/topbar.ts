@@ -12,6 +12,12 @@ const PHRASES = [
   "back for a bit",
   "back for longer",
   "back at last",
+  "back for good",
+  "back to work",
+  "back for holidays",
+  "back for the harvest",
+  "back for the pilgrimage",
+  "back for a few days",
 ];
 
 function pickBack(): string {
