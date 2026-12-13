@@ -4,6 +4,7 @@ year: "2026"
 date: 2026-09-01
 links:
   - { href: "https://www.hautscene.dk/en/events/in-process-30-rounds", label: hautscene.dk }
+  - { href: "https://vimeo.com/1234170232?fl=pl&fe=sh", label: vimeo }
 credits:
   - { role: author, name: Arian Šajina }
   - { role: dramaturgy, name: Marco Payer }
@@ -55,7 +56,7 @@ photos:
 
 30 rounds is a phenomenon in breaking where, upon turning 30, a breaker dances 30 consecutive rounds in a cypher.
 
-A round is a physically intense, improvised phrase of about half a minute, and repetition is taboo, so completing 30 rounds demonstrates maturity of practice. My own timeline in breaking led me to frame 30 rounds as a rite of passage into eldership, which opens onto aging, community, lineage, migration, adversity and masculinity. I also recognised it as a format for developing a compositional and performance language native to breaking, in response to its appropriation by the entertainment industry and by disciplines such as contemporary dance.
+A round is a physically intense, improvised phrase of about half a minute, and repetition is taboo, so completing 30 rounds demonstrates maturity of practice. My own timeline in breaking led me to frame 30 rounds as a rite of passage into eldership, which opens onto aging, community, lineage, migration, adversity and masculinity. I also recognised it as a format for developing a compositional and performance language native to breaking, in response to its appropriation by the entertainment industry and by established disciplines such as contemporary dance.
 
 My theoretical starting points are Arnold van Gennep's _The Rites of Passage_ (1909), which coined the term and proposed it as a human universal, and Ronald L. Grimes's _Deeply into the Bone_ (2000), which links the absence of communal rites in (post-)industrial societies to individual isolation and disorientation. Through this lens, 30 rounds becomes a spontaneous attempt to re-invent a rite of passage within an urban subculture.
 
