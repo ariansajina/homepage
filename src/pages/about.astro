@@ -20,6 +20,9 @@ const { Content } = await render(entry);
       <img class="about-img" src={photo} width="768" height="768" alt="Arian Šajina" />
       <div class="txt about-text">
         <Content />
+        <p class="about-mail">
+          <a href="mailto:reach.arian@pm.me">reach.arian@pm.me</a>
+        </p>
       </div>
     </div>
   </div>
@@ -54,6 +57,22 @@ const { Content } = await render(entry);
   }
   .about-text :global(p:last-child) {
     margin: 0;
+  }
+  /* The email: its own quiet line under the text, in the muted grey. */
+  .about-text .about-mail {
+    margin-top: 1.6em;
+    font-size: 0.8em;
+    letter-spacing: 0.02em;
+  }
+  .about-mail a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    .about-mail a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
   }
   /* Desktop: text on the left, video on the right, both inside one screen. The video
      is portrait, so its height (not width) is what is capped to the viewport. */
