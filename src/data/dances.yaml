@@ -1,67 +1,65 @@
-# Dances: short videos in a 4-column grid, shown in this order (top to bottom).
-# video/poster = keys in the R2 bucket.
-- id: kite
+- id: "kite"
   title: "Kite"
   length: "2:25"
   video: "dances/kite.mp4"
   poster: "dances/kite-poster.jpg"
-- id: uffa
+- id: "uffa"
   title: "Uffa"
   length: "0:50"
   video: "dances/uffa.mp4"
   poster: "dances/uffa-poster.jpg"
-- id: gil
+- id: "gil"
   title: "Gil"
   length: "2:00"
   video: "dances/gil.mp4"
   poster: "dances/gil-poster.jpg"
-- id: home-2
+- id: "home-2"
   title: "Home 2"
   length: "0:55"
   video: "dances/home-2.mp4"
   poster: "dances/home-2-poster.jpg"
-- id: home-1
+- id: "home-1"
   title: "Home 1"
   length: "0:59"
   video: "dances/home-1.mp4"
   poster: "dances/home-1-poster.jpg"
-- id: uffa-wien
+- id: "uffa-wien"
   title: "Uffa Wien"
   length: "3:01"
   video: "dances/uffa-wien.mp4"
   poster: "dances/uffa-wien-poster.jpg"
-- id: kokocee
+- id: "kokocee"
   title: "Kokocee"
   length: "0:36"
   video: "dances/kokocee.mp4"
   poster: "dances/kokocee-poster.jpg"
-- id: tingvej
+- id: "tingvej"
   title: "Tingvej"
   length: "1:21"
   video: "dances/tingvej.mp4"
   poster: "dances/tingvej-poster.jpg"
-- id: gathering-oslo-2023
+- id: "gathering-oslo-2023"
   title: "Gathering Oslo 2023"
   length: "0:50"
   video: "dances/gathering-oslo-2023.mp4"
   poster: "dances/gathering-oslo-2023-poster.jpg"
-- id: home-3
+- id: "home-3"
   title: "Home 3"
   length: "0:59"
   video: "dances/home-3.mp4"
   poster: "dances/home-3-poster.jpg"
-- id: sankofa-outta-space
+- id: "sankofa-outta-space"
   title: "Sankofa Outta Space"
   length: "0:39"
   video: "dances/sankofa-outta-space.mp4"
   poster: "dances/sankofa-outta-space-poster.jpg"
-- id: gathering-oslo-2025
+- id: "gathering-oslo-2025"
   title: "Gathering Oslo 2025"
   length: "0:25"
   video: "dances/gathering-oslo-2025.mp4"
   poster: "dances/gathering-oslo-2025-poster.jpg"
-- id: school
-  title: "School"
+- id: "may"
+  title: "may"
   length: "3:22"
   video: "dances/school.mp4"
   poster: "dances/school-poster.jpg"
