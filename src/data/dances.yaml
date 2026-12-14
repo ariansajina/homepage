@@ -25,16 +25,11 @@
   length: "0:59"
   video: "dances/home-1.mp4"
   poster: "dances/home-1-poster.jpg"
-- id: uffa-1
-  title: "Uffa 1"
-  length: "0:48"
-  video: "dances/uffa-1.mp4"
-  poster: "dances/uffa-1-poster.jpg"
-- id: uffa-2
-  title: "Uffa 2"
-  length: "0:45"
-  video: "dances/uffa-2.mp4"
-  poster: "dances/uffa-2-poster.jpg"
+- id: uffa-wien
+  title: "Uffa Wien"
+  length: "3:01"
+  video: "dances/uffa-wien.mp4"
+  poster: "dances/uffa-wien-poster.jpg"
 - id: kokocee
   title: "Kokocee"
   length: "0:36"
