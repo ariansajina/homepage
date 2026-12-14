@@ -1,5 +1,5 @@
-# Dances: short videos in a 4-column grid. video/poster = keys in the R2 bucket.
-# Oldest first (by file creation date).
+# Dances: short videos in a 4-column grid, shown in this order (top to bottom).
+# video/poster = keys in the R2 bucket.
 - id: kite
   title: "Kite"
   length: "2:25"

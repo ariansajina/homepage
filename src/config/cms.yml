@@ -231,7 +231,7 @@ collections:
         file: src/data/dances.yaml
         fields:
           - name: items
-            label: Dances
+            label: Dances (shown in this order; drag to reorder)
             label_singular: dance
             widget: list
             root: true

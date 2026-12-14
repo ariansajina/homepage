@@ -11,13 +11,15 @@ import { media } from "../lib/media";
 const caption = (id: string, title: string) =>
   title.trim() || createHash("sha1").update(id).digest("hex").slice(0, 7);
 
-const dances = (await getCollection("dances")).map(({ id, data }) => ({
-  id,
-  title: caption(id, data.title),
-  length: data.length,
-  video: media(data.video),
-  poster: media(data.poster),
-}));
+const dances = (await getCollection("dances"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ id, data }) => ({
+    id,
+    title: caption(id, data.title),
+    length: data.length,
+    video: media(data.video),
+    poster: media(data.poster),
+  }));
 const backdrop = media("dances/backdrop.png");
 ---
 

@@ -75,9 +75,15 @@ const about = defineCollection({
 });
 
 // Dances: short videos (1–5 min). `video` and `poster` are R2 keys; empty = placeholder.
+// Shown in file order (set by dragging items in the CMS). The loader hands entries back
+// sorted by id, so the parser records each one's place in the file as `order`.
 const dances = defineCollection({
-  loader: file("src/data/dances.yaml"),
+  loader: file("src/data/dances.yaml", {
+    parser: (text) =>
+      (parseYaml(text) as Record<string, unknown>[]).map((entry, order) => ({ ...entry, order })),
+  }),
   schema: z.object({
+    order: z.number().int(),
     title: z.string().default(""),
     length: z.string(),
     video: z.string().default(""),
