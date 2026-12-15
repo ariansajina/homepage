@@ -1,4 +1,4 @@
-If I were born a century ago, I’d be a member of the intelligentsia. Two, and I’d be a priest. I think this is what I and someone I admire have in common. Any time before that, I’d toil the hoe. Today, I toil the keyboard. I’m a naši speaker from Istria, a Balkan émigré, a German immigré, a Yugofuturist(?!), a dancer and other based in Copenhagen.
+If I were born a century ago, I’d be a member of the intelligentsia. Two, and I’d be a priest. I think this is what I and someone I admire have in common. Any time before that, I’d toil the hoe. Today, I toil the keyboard. I’m a naši speaker from Istria, a Balkan émigré, a German immigré, a dancer and other based in Copenhagen.
 
 I break and engage with performing arts. As a performer, I nurture a lasting creative partnership with choreographer Nika Disney. In 2026, I started developing my own practice centred around [30 rounds](/works/30-rounds/). I created and maintain [pleskal](http://pleskal.dk).
 

@@ -52,4 +52,6 @@ links:
 
 _Unisono_ presents us with an intelligent and sensitive individual in a society dominated by appearance. You are what you appear to be, what we decide your actions represent. When an AI system breaks down and miscalculates his societal points, placing him lower on the social scale, he begins to lose his drive for diligence and sense of compassion.
 
+A nonlinear narrative plays out inside a single room. Scrambled between routine, a dream, and the immediate aftermath of the incident, we see the protagonist move through different stages of grief before madness ensues.
+
 The project was developed and produced within ZPC's program KOREOSPEKTAR 2023, and was supported by the Ministry of Culture and Media of the Republic of Croatia and by Kultura Nova. KOREOSPEKTAR 2023 is co-financed by the Ministry of Culture and Media of the Republic of Croatia and the City of Zagreb.

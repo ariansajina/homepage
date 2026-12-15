@@ -3,9 +3,9 @@ title: Béton Brut
 year: "2023"
 date: 2023-06-01
 credits:
-  - { role: "idea, concept, artistic direction, choreography", name: Valentin Alfery }
+  - { role: "artistic direction, choreography", name: Valentin Alfery }
   - {
-      role: "dancers, movement research",
+      role: "dancers",
       name: "Elena Bartosch, Timo Bouter, Alexander Tesch, Maëva Abdelhafid",
     }
   - { role: "live sound, composition", name: Manuel Riegler }
@@ -18,15 +18,6 @@ credits:
   - { role: light design, name: Valentin Alfery }
   - { role: costumes, name: Kreineckers / Anna & Magdalena Kreinecker }
   - { role: photography, name: "Jelena Janković, Christine Miess, Kilian Kovacs" }
-  - {
-      role: thanks to,
-      name: "Matthias Mollner (development, concrete shoes), Hannes Veitlbauer (concrete mixer), technical team of Szene Salzburg (technical support)",
-    }
-  - {
-      role: residency and creative research with,
-      name: "Katharina Senk, Jacob Börlin, Jennie-Love Navoret, Anton Schalnich, Viviane Tanzmeister, Kilian Kovacs, Michael Sellner, Max Rosenberger, Alexander Ihara Muus, Victor Petro, Timo Bouter, Alexander Tesch, Elena Bartosch, Marco Payer",
-    }
-  - { role: residency support, name: "Festspielhaus St. Pölten, Szene Salzburg" }
   - { role: funded by, name: "Stadt Wien, BMKÖS, Stadt Salzburg, Land Salzburg, Land Kärnten" }
   - { role: co-produced by, name: "BRUT, Szene Salzburg, Kulturverein Hungry Sharks Wien" }
 shows:
