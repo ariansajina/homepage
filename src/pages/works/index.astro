@@ -7,10 +7,10 @@ import Sub from "../../layouts/Sub.astro";
 import { sortedWorks } from "../../lib/content";
 import { media } from "../../lib/media";
 
-// Dithered at 400 px wide (the most device pixels the clip ever fills: 200 CSS px at 2x
-// on desktop, 34vw at 3x on phones), each dot then scaled up ~3.2x: big dots compress far
-// better than single-pixel ones. Silent H.264, CRF 26, faststart.
-const clip = media("works/delaj-dither.mp4");
+// Dithered on a 320 x 570 grid, each dot scaled up 4x: big dots compress far better than
+// single-pixel ones. Silent H.264, CRF 26, faststart. The last frame runs straight into
+// the first (same swing, camera drift cancelled out), so don't trim or fade its ends.
+const clip = media("works/delaj-loop.mp4");
 
 const works = await sortedWorks();
 const t = works.map((w) => w.data.date.getTime());
