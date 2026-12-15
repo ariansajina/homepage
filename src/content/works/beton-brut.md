@@ -29,8 +29,6 @@ credits:
   - { role: residency support, name: "Festspielhaus St. Pölten, Szene Salzburg" }
   - { role: funded by, name: "Stadt Wien, BMKÖS, Stadt Salzburg, Land Salzburg, Land Kärnten" }
   - { role: co-produced by, name: "BRUT, Szene Salzburg, Kulturverein Hungry Sharks Wien" }
-links:
-  - { href: "https://www.hungrysharks.at/beton-brut-about", label: hungrysharks.at }
 shows:
   - { when: 1 Jun 2023, where: "VENTIL, Klagenfurt (site-specific)" }
   - { when: 10 Jun 2023, where: "URB festival, Helsinki" }
@@ -42,6 +40,8 @@ photos:
   - src: works/beton-brut-2.webp
     width: 1500
     height: 1000
+links:
+  - { href: "https://www.hungrysharks.at/beton-brut-about", label: hungrysharks.at }
 ---
 
 In BÉTON BRUT the dance company Hungry Sharks combines the aesthetics and principles of brutalist architecture with the social aspects and history of breaking. Hungry Sharks bring to light a rich web of contextual similarities between architecture and hip-hop culture, ranging from the social to the material concrete is built with or danced on. In this work the intersection of both worlds becomes the driving force of dance and choreography of a "brutalist body theatre".

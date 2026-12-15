@@ -2,9 +2,6 @@
 title: 30 rounds
 year: "2026"
 date: 2026-09-01
-links:
-  - { href: "https://www.hautscene.dk/en/events/in-process-30-rounds", label: hautscene.dk }
-  - { href: "https://vimeo.com/1234170232?fl=pl&fe=sh", label: vimeo }
 credits:
   - { role: author, name: Arian Šajina }
   - { role: dramaturgy, name: Marco Payer }
@@ -52,6 +49,13 @@ photos:
   - src: works/30-rounds-12.jpg
     width: 2000
     height: 1333
+links:
+  - { href: "https://www.hautscene.dk/en/events/in-process-30-rounds", label: hautscene.dk }
+  - { href: "https://vimeo.com/1234170232?fl=pl&fe=sh", label: vimeo }
+  - {
+      href: "https://www.udviklingsplatformen.dk/en/activities/tid-i-rum",
+      label: udviklingsplatformen.dk,
+    }
 ---
 
 30 rounds is a phenomenon in breaking where, upon turning 30, a breaker dances 30 consecutive rounds in a cypher.

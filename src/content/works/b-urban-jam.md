@@ -2,8 +2,6 @@
 title: B-Urban Jam
 year: "2016"
 date: 2016-01-01
-links:
-  - { href: "https://www.youtube.com/watch?v=A_T5yFbSVp8", label: recap by Cats Claw Crew }
 photos:
   - src: works/b-urban-jam-1.jpg
     width: 960
@@ -14,6 +12,8 @@ photos:
   - src: works/b-urban-jam-3.jpg
     width: 640
     height: 960
+links:
+  - { href: "https://www.youtube.com/watch?v=A_T5yFbSVp8", label: recap by Cats Claw Crew }
 ---
 
 B-Urban Jam was a DIY breaking and graffiti jam held during the summer in Vodnjan, organised by my crew Istra Ti Materina and friends.

@@ -2,8 +2,6 @@
 title: Unisono
 year: "2023"
 date: 2023-02-18
-links:
-  - { href: "https://youtu.be/wfMxonb4Elk?si=uGkJN2GCeN0ZxryJ", label: trailer }
 credits:
   - { role: "choreography, concept", name: Nika Janković Disney }
   - { role: "performance, narration", name: Arian Šajina }
@@ -15,6 +13,7 @@ credits:
   - { role: residential support, name: "Mediterranean Dance Center, Yoga studio Zanshin Pula" }
   - { role: production, name: Nika Janković Disney }
   - { role: coproduction, name: "UPPU PULS, ZPC" }
+  - { role: duration, name: 45 minutes }
 shows:
   - { when: 18 Jan 2025, where: "ZPC, Zagreb" }
   - { when: 19 Dec 2023, where: "INK, Pula" }
@@ -47,10 +46,10 @@ photos:
   - src: works/unisono-9.jpg
     width: 2000
     height: 1333
+links:
+  - { href: "https://youtu.be/wfMxonb4Elk?si=uGkJN2GCeN0ZxryJ", label: trailer }
 ---
 
 _Unisono_ presents us with an intelligent and sensitive individual in a society dominated by appearance. You are what you appear to be, what we decide your actions represent. When an AI system breaks down and miscalculates his societal points, placing him lower on the social scale, he begins to lose his drive for diligence and sense of compassion.
 
 The project was developed and produced within ZPC's program KOREOSPEKTAR 2023, and was supported by the Ministry of Culture and Media of the Republic of Croatia and by Kultura Nova. KOREOSPEKTAR 2023 is co-financed by the Ministry of Culture and Media of the Republic of Croatia and the City of Zagreb.
-
-Duration: 45 minutes
