@@ -4,10 +4,7 @@ year: "2023"
 date: 2023-06-01
 credits:
   - { role: "artistic direction, choreography", name: Valentin Alfery }
-  - {
-      role: "dancers",
-      name: "Elena Bartosch, Timo Bouter, Alexander Tesch, Maëva Abdelhafid",
-    }
+  - { role: "dancers", name: "Elena Bartosch, Timo Bouter, Alexander Tesch, Maëva Abdelhafid" }
   - { role: "live sound, composition", name: Manuel Riegler }
   - { role: "dramaturgy, choreographic assistant", name: Marco Payer }
   - { role: "production, artistic advice, voice", name: Dušana Baltić }
