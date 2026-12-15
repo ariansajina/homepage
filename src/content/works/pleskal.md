@@ -13,4 +13,4 @@ It gathers the scene in one place, so that people can engage with it without tra
 
 It's live at [pleskal.dk](https://pleskal.dk/).
 
-I created pleskal in March 2026 and am maintaning it since. It is inspired by [Duk Op](https://dukop.dk/en/news/about/details/) and [Gancio](https://gancio.org/about). I see it as a slow-burning attempt that dares. And if anyone want to stoke the flames, you're welcome to write me at: hello.pleskal@proton.me
+I created pleskal in March 2026 and am maintaning it since. It is inspired by [Duk Op](https://dukop.dk/en/news/about/details/) and [Gancio](https://gancio.org/about). I see it as a slow-burning attempt that dares. If anyone wants to stoke the flames, you're welcome to write me.
