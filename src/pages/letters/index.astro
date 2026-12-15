@@ -12,7 +12,6 @@ const letters = await sortedLetters();
       {letters.map((l) => (
         <li>
           <a class="lnk" href={`/letters/${l.id}/`}>
-            <span class="year">{l.data.published.getUTCFullYear()}</span>
             {l.data.title}
           </a>
         </li>
@@ -62,10 +61,5 @@ const letters = await sortedLetters();
   .letters a {
     display: inline-block;
     padding: 4px 0;
-  }
-  .year {
-    display: inline-block;
-    width: 3.6em;
-    color: var(--muted);
   }
 </style>
