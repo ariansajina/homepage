@@ -58,3 +58,8 @@
   length: "2:25"
   video: "dances/kite.mp4"
   poster: "dances/kite-poster.jpg"
+- id: "ljubljana"
+  title: "Ljubljana"
+  length: "2:10"
+  video: "dances/ljubljana.mp4"
+  poster: "dances/ljubljana-poster.jpg"
