@@ -174,16 +174,28 @@ async function main() {
     });
 
     await check(
-      "dances: a card opens the dialog after client-side navigation; close closes it",
+      "dances: a card opens the dialog after client-side navigation, asks for full screen on an element that may have it; close closes it",
       async () => {
         const page = await desktop.newPage();
         watch(page);
+        // Headless Chromium never enters full screen, so record what asks for it instead:
+        // browsers refuse it for a <dialog>.
+        await page.addInitScript(() => {
+          window.__fullscreenAsked = [];
+          Element.prototype.requestFullscreen = function () {
+            window.__fullscreenAsked.push(this.tagName);
+            return Promise.reject(new TypeError("not in a headless test"));
+          };
+        });
         await page.goto(`${BASE}/`, { waitUntil: "load" });
         await navigate(page, '.menu a[href="/dances/"]');
         expect(page.url().endsWith("/dances/"), `ended up at ${page.url()}`);
         await page.click("[data-dance]");
         const open = () => page.$eval("[data-dance-dialog]", (d) => d.open);
         expect(await open(), "the dialog did not open");
+        const asked = await page.evaluate(() => window.__fullscreenAsked);
+        expect(asked.length === 1, `full screen asked ${asked.length} times`);
+        expect(asked[0] !== "DIALOG", "full screen asked for the <dialog>, which browsers refuse");
         await page.click("[data-dance-close]");
         expect(!(await open()), "the dialog did not close");
         await page.close();
