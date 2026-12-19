@@ -2,6 +2,8 @@
 // who prefer reduced motion (they keep showing their first frame). When both copies are
 // on screen the second one follows the first, so they always show the same frame.
 
+import { onPageLoad } from "./page-load";
+
 let stop: (() => void) | null = null;
 
 function start(videos: HTMLVideoElement[]) {
@@ -51,7 +53,7 @@ function start(videos: HTMLVideoElement[]) {
   };
 }
 
-document.addEventListener("astro:page-load", () => {
+onPageLoad(() => {
   stop?.();
   stop = null;
   const videos = [...document.querySelectorAll<HTMLVideoElement>("video[data-works-video]")];

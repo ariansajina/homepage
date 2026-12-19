@@ -2,6 +2,8 @@
 // browsers pause muted background video to save power), unless the visitor prefers
 // reduced motion.
 
+import { onPageLoad } from "./page-load";
+
 let stop: (() => void) | null = null;
 
 function keepPlaying(video: HTMLVideoElement) {
@@ -31,7 +33,7 @@ function keepPlaying(video: HTMLVideoElement) {
   };
 }
 
-document.addEventListener("astro:page-load", () => {
+onPageLoad(() => {
   stop?.();
   stop = null;
   const video = document.querySelector<HTMLVideoElement>("video[data-bg-video]");

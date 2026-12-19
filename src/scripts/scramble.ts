@@ -2,6 +2,8 @@
 // letters scrambling through a mixed Latin/Cyrillic/Glagolitic pool on the way, then a
 // pause, then the next item. The foreign languages rotate so every item shows all of
 // them over time. Words and timings come from src/config/landing.yaml (via data-scramble).
+
+import { onPageLoad } from "./page-load";
 import type { LandingConfig } from "../lib/landing-config";
 
 type Settings = { words: string[][]; timing: LandingConfig["scramble"] };
@@ -104,7 +106,7 @@ function start(menu: HTMLElement) {
   };
 }
 
-document.addEventListener("astro:page-load", () => {
+onPageLoad(() => {
   stop?.();
   stop = null;
   const menu = document.querySelector<HTMLElement>("[data-scramble]");

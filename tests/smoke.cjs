@@ -190,6 +190,31 @@ async function main() {
       },
     );
 
+    // WebKit (every iPhone browser) can fire astro:page-load before a page's new script
+    // has run; src/scripts/page-load.ts must still set the page up. Force that order here
+    // by holding the dances module back until after the event.
+    await check(
+      "dances: cards still work when the page's script runs after page-load",
+      async () => {
+        const page = await desktop.newPage();
+        watch(page);
+        await page.route("**/src/scripts/dances.ts*", async (route) => {
+          const res = await route.fetch();
+          const late = "await new Promise((r) => setTimeout(r, 400));\n";
+          await route.fulfill({ response: res, body: late + (await res.text()) });
+        });
+        await page.goto(`${BASE}/`, { waitUntil: "load" });
+        await navigate(page, '.menu a[href="/dances/"]');
+        await page.waitForTimeout(800);
+        await page.click("[data-dance]");
+        expect(
+          await page.$eval("[data-dance-dialog]", (d) => d.open),
+          "the dialog did not open: setup missed the page",
+        );
+        await page.close();
+      },
+    );
+
     if (!TRACES_ON)
       await check(
         "traces off: no menu link, and /conversations/ redirects to the landing",

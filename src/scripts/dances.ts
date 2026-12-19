@@ -2,6 +2,8 @@
 // full screen. Playing a video pauses the music; closing it (button, Esc, or leaving full
 // screen) lets the music pick up where it stopped.
 
+import { onPageLoad } from "./page-load";
+
 type Dance = { id: string; title: string; length: string; video: string; poster: string };
 
 function setup() {
@@ -47,7 +49,7 @@ document.addEventListener("fullscreenchange", () => {
   const dialog = document.querySelector<HTMLDialogElement>("[data-dance-dialog]");
   if (!document.fullscreenElement && dialog?.open) dialog.close();
 });
-document.addEventListener("astro:page-load", setup);
+onPageLoad(setup);
 document.addEventListener("astro:before-swap", () => {
   document.querySelector<HTMLDialogElement>("[data-dance-dialog]")?.close();
 });

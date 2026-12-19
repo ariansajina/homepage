@@ -4,6 +4,8 @@
 // - the bar hides while scrolling down and comes back on any scroll up. The state lives
 //   on <html> (data-barhide / data-baredge) so the persisted corner decks follow it.
 
+import { onPageLoad } from "./page-load";
+
 const PHRASES = [
   "back",
   "back to a familiar place",
@@ -70,6 +72,6 @@ function setup() {
 }
 
 window.addEventListener("scroll", onScroll, { passive: true });
-document.addEventListener("astro:page-load", setup);
+onPageLoad(setup);
 
 export {};

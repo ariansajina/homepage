@@ -261,6 +261,7 @@ const backdrop = media("dances/backdrop.png");
 
 <script>
   import "../scripts/dances";
+  import { onPageLoad } from "../scripts/page-load";
 
   // The back link only shows when the page scrolls; hide it when everything fits.
   const syncTopLink = () => {
@@ -268,7 +269,7 @@ const backdrop = media("dances/backdrop.png");
     if (wrap) wrap.hidden = document.documentElement.scrollHeight <= window.innerHeight + 1;
   };
 
-  document.addEventListener("astro:page-load", () => {
+  onPageLoad(() => {
     syncTopLink();
     window.addEventListener("resize", syncTopLink);
     document.querySelector("[data-to-top]")?.addEventListener("click", (ev) => {
