@@ -4,9 +4,9 @@
 // player instead. Playing a video pauses the music; closing it (button, Esc, or leaving
 // full screen) lets the music pick up where it stopped.
 //
-// Analytics (src/scripts/track.ts): "dance-play" with { dance } = the title, once each
-// time a dance with a video is opened. Pausing and resuming it inside the player is not
-// counted again.
+// Analytics (src/scripts/track.ts), each with { dance } = the title: "dance-play" once
+// each time a dance with a video is opened (pausing and resuming inside the player is not
+// counted again), and "dance-finished" when its video plays to the end.
 
 import { onPageLoad } from "./page-load";
 import { track } from "./track";
@@ -24,7 +24,10 @@ function setup() {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   };
 
+  let current = "";
+
   const open = (d: Dance) => {
+    current = d.title;
     dialog.setAttribute("aria-label", d.title);
     const has = !!d.video;
     video.hidden = !has;
@@ -49,6 +52,7 @@ function setup() {
     window.dispatchEvent(new Event("music:resume"));
   });
   video.addEventListener("play", () => window.dispatchEvent(new Event("music:hold")));
+  video.addEventListener("ended", () => track("dance-finished", { dance: current }));
   // iPhone: leaving its full-screen player closes the video too.
   video.addEventListener("webkitendfullscreen", () => dialog.close());
   dialog.querySelector("[data-dance-close]")!.addEventListener("click", () => dialog.close());

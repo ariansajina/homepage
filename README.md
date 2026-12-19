@@ -189,8 +189,8 @@ The site builds to static files and is served by Caddy (`Dockerfile`, `Caddyfile
      `script.js`.
      Besides page views, Umami gets these events (Umami → Events): `player-open`,
      `next-open`, `play`, `next-track`, `previous-track` and `track-finished`, the last
-     four with the track's title; and `dance-play` with the dance's title when a dance
-     video is opened.
+     four with the track's title; and `dance-play` (a dance video is opened) and
+     `dance-finished` (it played to the end), with the dance's title.
 3. Service → Settings → Networking → **Custom Domain** → add your domain, then create the
    CNAME record Railway shows in Cloudflare DNS (set to _DNS only_, grey cloud, so Railway
    can issue the certificate).
