@@ -3,8 +3,13 @@
 // iPhone, which can only show a <video> full screen, plays it in its own full-screen
 // player instead. Playing a video pauses the music; closing it (button, Esc, or leaving
 // full screen) lets the music pick up where it stopped.
+//
+// Analytics (src/scripts/track.ts): "dance-play" with { dance } = the title, once each
+// time a dance with a video is opened. Pausing and resuming it inside the player is not
+// counted again.
 
 import { onPageLoad } from "./page-load";
+import { track } from "./track";
 
 type Dance = { id: string; title: string; length: string; video: string; poster: string };
 
@@ -30,7 +35,10 @@ function setup() {
     }
     dialog.showModal();
     stage.requestFullscreen?.().catch(() => {});
-    if (has) video.play().catch(() => {});
+    if (has) {
+      track("dance-play", { dance: d.title });
+      video.play().catch(() => {});
+    }
   };
 
   dialog.addEventListener("close", () => {
