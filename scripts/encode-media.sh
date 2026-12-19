@@ -7,6 +7,11 @@
 #   scripts/encode-media.sh bg     <input> <key>   # e.g. landing/background
 #       -> <key>.webm (VP9) and <key>.mp4 (H.264), both silent, for the landing loop.
 #          A .webm input is copied as-is (re-encoding dithered footage only makes it bigger).
+#   scripts/encode-media.sh dither <input> <key> [crop]   # e.g. landing/juga-frame
+#       -> <key>.mp4 (H.264, silent) from 1-bit dithered footage whose dots are 2x2 pixels.
+#          Undoes the doubling, snaps every dot to pure black or white, crops (optional;
+#          ffmpeg crop w:h:x:y in half-size pixels) and doubles again with sharp edges.
+#          The aligned dots compress well: CRF 28 keeps every dot at a third of the size.
 #   scripts/encode-media.sh audio  <input> <key>   # e.g. music/some-track
 #       -> <key>.mp3 (CBR 192k, seekable everywhere)
 #   scripts/encode-media.sh image  <input> <key>   # e.g. about/arian
@@ -16,9 +21,9 @@
 # has downloaded; R2 serves byte ranges, so seeking works too.
 set -euo pipefail
 
-kind="${1:-}"; in="${2:-}"; key="${3:-}"
+kind="${1:-}"; in="${2:-}"; key="${3:-}"; crop="${4:-}"
 if [[ -z "$kind" || -z "$in" || -z "$key" ]]; then
-  sed -n '2,16p' "$0"; exit 1
+  sed -n '2,21p' "$0"; exit 1
 fi
 out="$(dirname "$0")/../public/media/$key"
 mkdir -p "$(dirname "$out")"
@@ -35,6 +40,12 @@ case "$kind" in
     else "${ff[@]}" -an -c:v libvpx-vp9 -b:v 0 -crf 36 -row-mt 1 -pix_fmt yuv420p "$out.webm"; fi
     "${ff[@]}" -an -c:v libx264 -preset slow -crf 34 -pix_fmt yuv420p -movflags +faststart "$out.mp4"
     echo "$out.webm"; echo "$out.mp4" ;;
+  dither)
+    vf="scale=iw/2:ih/2:flags=area,lutyuv=y='if(gt(val,125),maxval,minval)':u=128:v=128"
+    [[ -n "$crop" ]] && vf+=",crop=$crop"
+    "${ff[@]}" -an -vf "$vf,scale=iw*2:ih*2:flags=neighbor" \
+      -c:v libx264 -preset veryslow -crf 28 -pix_fmt yuv420p -movflags +faststart "$out.mp4"
+    echo "$out.mp4" ;;
   audio)
     "${ff[@]}" -vn -c:a libmp3lame -b:a 192k "$out.mp3"
     echo "$out.mp3" ;;
@@ -42,5 +53,5 @@ case "$kind" in
     "${ff[@]}" -vf "scale='min(1600,iw)':-2" -q:v 3 "$out.jpg"
     echo "$out.jpg" ;;
   *)
-    echo "unknown kind: $kind (dance | bg | audio | image)"; exit 1 ;;
+    echo "unknown kind: $kind (dance | bg | dither | audio | image)"; exit 1 ;;
 esac
