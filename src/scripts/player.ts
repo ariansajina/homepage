@@ -6,6 +6,14 @@
 //
 // Other scripts can pause the music and have it pick up again later by dispatching
 // "music:hold" / "music:resume" on window (the dance videos do this).
+//
+// Analytics events (src/scripts/track.ts): "player-open" and "next-open" when a deck is
+// opened; "play", "next-track" and "previous-track" when the visitor presses those (on
+// the deck or with media keys), and "track-finished" when a track plays to its end. Each
+// carries { track } = the title of the track playing at that moment (for next/previous:
+// the one being skipped). Music that starts or resumes by itself is not an event.
+
+import { track } from "./track";
 
 type Track = { title: string; artist: string; src: string };
 
@@ -64,7 +72,9 @@ function measureAll() {
 function initDecks() {
   decks().forEach((deck) => {
     deck.querySelector("[data-tab]")?.addEventListener("click", () => {
-      setOpen(deck, !deck.classList.contains("open"), true);
+      const open = !deck.classList.contains("open");
+      setOpen(deck, open, true);
+      if (open) track(deck.id === "player" ? "player-open" : "next-open");
     });
   });
   measureAll();
@@ -112,12 +122,20 @@ function initPlayer() {
     if (autoplay) audio.play().catch(() => {});
   };
 
-  const play = () => audio.play().catch(() => {});
+  const title = () => ({ track: tracks[idx].title });
+  const play = () => {
+    track("play", title());
+    audio.play().catch(() => {});
+  };
   const prev = () => {
+    track("previous-track", title());
     if (audio.currentTime > 3) audio.currentTime = 0;
     else load(idx - 1, !audio.paused);
   };
-  const next = () => load(idx + 1, !audio.paused);
+  const next = () => {
+    track("next-track", title());
+    load(idx + 1, !audio.paused);
+  };
 
   toggleBtn.addEventListener("click", () => {
     if (audio.paused) play();
@@ -154,6 +172,7 @@ function initPlayer() {
     toggleBtn.setAttribute("aria-label", "play");
   });
   audio.addEventListener("ended", () => {
+    track("track-finished", title());
     if (tracks.length > 1) load(idx + 1, true);
     else showProgress(0);
   });

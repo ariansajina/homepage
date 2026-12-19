@@ -13,6 +13,9 @@ ARG SITE_URL
 ARG FEATURE_TRACES
 # Origin of the Sveltia CMS sign-in Worker (optional; see README → Editing with the CMS).
 ARG CMS_AUTH_URL
+# Umami analytics (optional; see src/lib/analytics.ts). Unset: no tracker script.
+ARG UMAMI_WEBSITE_ID
+ARG UMAMI_SCRIPT_URL
 RUN test -n "$PUBLIC_MEDIA_URL" || (echo "PUBLIC_MEDIA_URL must be set" && exit 1)
 RUN npm run build
 
