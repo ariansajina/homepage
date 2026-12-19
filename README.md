@@ -61,6 +61,11 @@ Inside a letter, media goes in the Markdown as HTML, e.g.
 `<figure class="wide"><img src="https://media.example.com/letters/x.jpg" alt="…"><figcaption>…</figcaption></figure>`
 (`wide` reaches past the text column, `pair` puts two side by side).
 
+Notes: write `[1]` in the text, and end the letter with a paragraph that says `Notes:`
+followed by a numbered list (see `breaking-olympics.md`). Each `[n]` then links to its
+note and shows it in a pop-up on hover, and each note links back. Without a `Notes:` list,
+`[n]` stays plain text.
+
 A letter's `cover` takes `type` (`image` or `video`), `src` (R2 key), `alt`, and optionally
 `caption`. For an image, also give its pixel `width` and `height`, so the text doesn't
 jump when it loads. An image cover is also the letter's picture in link previews; every

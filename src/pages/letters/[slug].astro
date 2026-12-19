@@ -125,6 +125,101 @@ const cover = l.cover ? { ...l.cover, src: media(l.cover.src) } : undefined;
     height: auto;
     background: #f4f4f4;
   }
+  /* Notes: "[n]" links to its note and shows it in a pop-up on hover (markup from
+     src/lib/footnotes.ts, placement from src/scripts/footnotes.ts). */
+  .letter :global(.fn) {
+    position: relative;
+  }
+  .letter :global(a.fn-ref) {
+    text-decoration: none;
+    scroll-margin-top: 80px;
+  }
+  .letter :global(ol li[id]) {
+    scroll-margin-top: 80px;
+  }
+  .letter :global(a.fn-back) {
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .letter :global(.fn-pop) {
+    display: none;
+  }
+  @media (hover: hover) {
+    .letter :global(a.fn-ref:hover),
+    .letter :global(a.fn-back:hover) {
+      text-decoration: underline;
+      text-decoration-color: var(--ink);
+      color: var(--ink);
+    }
+    .letter :global(.fn-pop) {
+      display: block;
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      z-index: 10;
+      top: calc(100% + 0.5em);
+      left: 50%;
+      transform: translateX(calc(-50% + var(--fn-shift, 0px)));
+      width: min(350px, calc(100vw - 32px));
+      padding: 16px 20px;
+      background: var(--paper);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      font-family: var(--serif);
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.55;
+      color: #333;
+      text-align: left;
+      text-indent: 0;
+      white-space: normal;
+      transition:
+        opacity 0.12s var(--ease),
+        visibility 0s linear 0.12s;
+    }
+    /* Bridges the gap under the marker, so the pointer can move into the pop-up and
+       click its links. */
+    .letter :global(.fn-pop::before) {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;
+      height: 0.6em;
+    }
+    .letter :global(.fn[data-above] .fn-pop) {
+      top: auto;
+      bottom: calc(100% + 0.5em);
+    }
+    .letter :global(.fn[data-above] .fn-pop::before) {
+      bottom: auto;
+      top: 100%;
+    }
+    .letter :global(.fn:not([data-dismissed]):hover .fn-pop),
+    .letter :global(.fn:not([data-dismissed]):has(.fn-ref:focus-visible) .fn-pop) {
+      visibility: visible;
+      opacity: 1;
+      transition:
+        opacity 0.12s var(--ease),
+        visibility 0s;
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: reduce) {
+    .letter :global(.fn-pop) {
+      transition: none !important;
+    }
+  }
+  .letter :global(.fn-num) {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .letter :global(.fn-block) {
+    display: block;
+  }
+  .letter :global(.fn-block + .fn-block) {
+    margin-top: 0.6em;
+  }
   .closing-row {
     display: flex;
     gap: 10px;
@@ -223,8 +318,10 @@ const cover = l.cover ? { ...l.cover, src: media(l.cover.src) } : undefined;
 
 <script>
   import { onPageLoad } from "../../scripts/page-load";
+  import { setupFootnotes } from "../../scripts/footnotes";
 
   onPageLoad(() => {
+    setupFootnotes(document.querySelector(".letter") ?? document);
     // Letters link out a lot; external links open in a new tab, as in the design.
     document.querySelectorAll<HTMLAnchorElement>(".letter a[href^='http']").forEach((a) => {
       a.target = "_blank";
