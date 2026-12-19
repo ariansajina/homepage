@@ -222,7 +222,9 @@ const cover = l.cover ? { ...l.cover, src: media(l.cover.src) } : undefined;
 </style>
 
 <script>
-  document.addEventListener("astro:page-load", () => {
+  import { onPageLoad } from "../../scripts/page-load";
+
+  onPageLoad(() => {
     // Letters link out a lot; external links open in a new tab, as in the design.
     document.querySelectorAll<HTMLAnchorElement>(".letter a[href^='http']").forEach((a) => {
       a.target = "_blank";

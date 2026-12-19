@@ -2,6 +2,8 @@
 // <details name="shelf">, so opening one closes the others without any script.
 // The chosen kind lives in the URL (?kind=films), so a filtered shelf can be shared.
 
+import { onPageLoad } from "./page-load";
+
 function setup() {
   const root = document.querySelector<HTMLElement>("[data-shelf]");
   if (!root) return;
@@ -53,6 +55,6 @@ function setup() {
   render();
 }
 
-document.addEventListener("astro:page-load", setup);
+onPageLoad(setup);
 
 export {};

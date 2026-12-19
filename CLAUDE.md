@@ -57,7 +57,7 @@ already there.
   `TopBar.astro`.
 - `src/scripts/`: client behaviour as plain TS modules: `player.ts` (decks + audio),
   `topbar.ts`, `scramble.ts`, `stain.ts`, `landing-video.ts`, `dances.ts`,
-  `conversations.ts`.
+  `conversations.ts`, and `page-load.ts` (the per-page setup helper they all use).
 - `src/lib/features.ts`: feature flags from env vars (`FEATURE_TRACES=true` shows the Conversations
   page, its landing link and its top-bar route; unset means off).
 - `src/config/landing.yaml`: **all landing tweaks**: menu words, scramble timing,
@@ -95,8 +95,9 @@ already there.
   constants in scripts. Pass config from the `.astro` page to scripts through `data-*`
   attributes as JSON.
 - The client router is on, so module scripts run **once per tab**. Per-page setup goes
-  in an `astro:page-load` listener, teardown in `astro:before-swap`. Never assume a fresh
-  page.
+  through `onPageLoad(setup)` from `src/scripts/page-load.ts` (never a bare
+  `astro:page-load` listener: WebKit can fire that event before a new page's script has
+  run), teardown in `astro:before-swap`. Never assume a fresh page.
 - Persisted elements (`#player`, `#next-deck`) are the same DOM nodes across
   navigations. Other scripts talk to the music through `window` events `music:hold` /
   `music:resume`.

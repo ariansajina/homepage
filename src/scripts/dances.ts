@@ -1,12 +1,17 @@
-// Dances grid: one video open at a time, played in a modal <dialog> that asks for real
-// full screen. Playing a video pauses the music; closing it (button, Esc, or leaving full
-// screen) lets the music pick up where it stopped.
+// Dances grid: one video open at a time, played in a modal <dialog> that goes full screen.
+// The dialog's stage asks for full screen (browsers refuse it for a <dialog> itself); an
+// iPhone, which can only show a <video> full screen, plays it in its own full-screen
+// player instead. Playing a video pauses the music; closing it (button, Esc, or leaving
+// full screen) lets the music pick up where it stopped.
+
+import { onPageLoad } from "./page-load";
 
 type Dance = { id: string; title: string; length: string; video: string; poster: string };
 
 function setup() {
   const dialog = document.querySelector<HTMLDialogElement>("[data-dance-dialog]");
   if (!dialog) return;
+  const stage = dialog.querySelector<HTMLElement>("[data-dance-stage]")!;
   const video = dialog.querySelector<HTMLVideoElement>("[data-dance-video]")!;
   const empty = dialog.querySelector<HTMLElement>("[data-dance-empty]")!;
 
@@ -24,7 +29,7 @@ function setup() {
       video.src = d.video;
     }
     dialog.showModal();
-    dialog.requestFullscreen?.().catch(() => {});
+    stage.requestFullscreen?.().catch(() => {});
     if (has) video.play().catch(() => {});
   };
 
@@ -36,6 +41,8 @@ function setup() {
     window.dispatchEvent(new Event("music:resume"));
   });
   video.addEventListener("play", () => window.dispatchEvent(new Event("music:hold")));
+  // iPhone: leaving its full-screen player closes the video too.
+  video.addEventListener("webkitendfullscreen", () => dialog.close());
   dialog.querySelector("[data-dance-close]")!.addEventListener("click", () => dialog.close());
   document.querySelectorAll<HTMLButtonElement>("[data-dance]").forEach((btn) => {
     btn.addEventListener("click", () => open(JSON.parse(btn.dataset.dance!)));
@@ -47,7 +54,7 @@ document.addEventListener("fullscreenchange", () => {
   const dialog = document.querySelector<HTMLDialogElement>("[data-dance-dialog]");
   if (!document.fullscreenElement && dialog?.open) dialog.close();
 });
-document.addEventListener("astro:page-load", setup);
+onPageLoad(setup);
 document.addEventListener("astro:before-swap", () => {
   document.querySelector<HTMLDialogElement>("[data-dance-dialog]")?.close();
 });

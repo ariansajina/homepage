@@ -69,6 +69,20 @@ async function check(name, fn) {
 const expect = (ok, message) => {
   if (!ok) throw new Error(message);
 };
+// Follow a link through the client router and wait until the new page's scripts have set
+// it up. The URL changes before that (in dev, Vite may still be compiling the page's
+// modules), so waiting for the URL alone lets a test act on handlers that aren't there yet.
+async function navigate(page, selector) {
+  const loaded = page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        document.addEventListener("astro:page-load", () => resolve(), { once: true });
+        setTimeout(() => reject(new Error("astro:page-load did not fire within 15 s")), 15000);
+      }),
+  );
+  await page.click(selector);
+  await loaded;
+}
 
 async function main() {
   const { chromium } = loadPlaywright();
@@ -160,18 +174,55 @@ async function main() {
     });
 
     await check(
-      "dances: a card opens the dialog after client-side navigation; close closes it",
+      "dances: a card opens the dialog after client-side navigation, asks for full screen on an element that may have it; close closes it",
       async () => {
         const page = await desktop.newPage();
         watch(page);
+        // Headless Chromium never enters full screen, so record what asks for it instead:
+        // browsers refuse it for a <dialog>.
+        await page.addInitScript(() => {
+          window.__fullscreenAsked = [];
+          Element.prototype.requestFullscreen = function () {
+            window.__fullscreenAsked.push(this.tagName);
+            return Promise.reject(new TypeError("not in a headless test"));
+          };
+        });
         await page.goto(`${BASE}/`, { waitUntil: "load" });
-        await page.click('.menu a[href="/dances/"]');
-        await page.waitForURL("**/dances/");
+        await navigate(page, '.menu a[href="/dances/"]');
+        expect(page.url().endsWith("/dances/"), `ended up at ${page.url()}`);
         await page.click("[data-dance]");
         const open = () => page.$eval("[data-dance-dialog]", (d) => d.open);
         expect(await open(), "the dialog did not open");
+        const asked = await page.evaluate(() => window.__fullscreenAsked);
+        expect(asked.length === 1, `full screen asked ${asked.length} times`);
+        expect(asked[0] !== "DIALOG", "full screen asked for the <dialog>, which browsers refuse");
         await page.click("[data-dance-close]");
         expect(!(await open()), "the dialog did not close");
+        await page.close();
+      },
+    );
+
+    // WebKit (every iPhone browser) can fire astro:page-load before a page's new script
+    // has run; src/scripts/page-load.ts must still set the page up. Force that order here
+    // by holding the dances module back until after the event.
+    await check(
+      "dances: cards still work when the page's script runs after page-load",
+      async () => {
+        const page = await desktop.newPage();
+        watch(page);
+        await page.route("**/src/scripts/dances.ts*", async (route) => {
+          const res = await route.fetch();
+          const late = "await new Promise((r) => setTimeout(r, 400));\n";
+          await route.fulfill({ response: res, body: late + (await res.text()) });
+        });
+        await page.goto(`${BASE}/`, { waitUntil: "load" });
+        await navigate(page, '.menu a[href="/dances/"]');
+        await page.waitForTimeout(800);
+        await page.click("[data-dance]");
+        expect(
+          await page.$eval("[data-dance-dialog]", (d) => d.open),
+          "the dialog did not open: setup missed the page",
+        );
         await page.close();
       },
     );
@@ -200,8 +251,8 @@ async function main() {
           const page = await desktop.newPage();
           watch(page);
           await page.goto(`${BASE}/`, { waitUntil: "load" });
-          await page.click('.menu a[href="/conversations/"]');
-          await page.waitForURL("**/conversations/");
+          await navigate(page, '.menu a[href="/conversations/"]');
+          expect(page.url().endsWith("/conversations/"), `ended up at ${page.url()}`);
           const spines = page.locator(".book summary");
           await spines.nth(0).click();
           await spines.nth(1).click();

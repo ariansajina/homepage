@@ -4,6 +4,8 @@
 //
 // The shape is planned once per tab and the clock starts at the first landing visit, so
 // leaving the landing page and coming back picks up where the stain was.
+
+import { onPageLoad } from "./page-load";
 import {
   planStain,
   clearedAt,
@@ -74,7 +76,7 @@ function start(canvas: HTMLCanvasElement) {
   };
 }
 
-document.addEventListener("astro:page-load", () => {
+onPageLoad(() => {
   stop?.();
   stop = null;
   const canvas = document.querySelector<HTMLCanvasElement>("canvas[data-stain]");
