@@ -1,6 +1,6 @@
 ---
 title: Use Signal
-published: "2023"
+published: 12-02-2023
 description: "Why I want you to use Signal."
 closing:
   - src: letters/use-signal.png
