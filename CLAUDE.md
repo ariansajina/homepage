@@ -57,7 +57,10 @@ already there.
   `TopBar.astro`.
 - `src/scripts/`: client behaviour as plain TS modules: `player.ts` (decks + audio),
   `topbar.ts`, `scramble.ts`, `stain.ts`, `landing-video.ts`, `dances.ts`,
-  `conversations.ts`, and `page-load.ts` (the per-page setup helper they all use).
+  `conversations.ts`, `page-load.ts` (the per-page setup helper they all use) and
+  `track.ts` (sends an analytics event; a no-op when Umami is off or blocked).
+- `src/lib/analytics.ts`: Umami (cookieless analytics), on only when `UMAMI_WEBSITE_ID` is
+  set; `Base.astro` adds its script. Events are listed at the top of `src/scripts/player.ts`.
 - `src/lib/features.ts`: feature flags from env vars (`FEATURE_TRACES=true` shows the Conversations
   page, its landing link and its top-bar route; unset means off).
 - `src/config/landing.yaml`: **all landing tweaks**: menu words, scramble timing,
