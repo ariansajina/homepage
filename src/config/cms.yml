@@ -18,7 +18,7 @@ backend:
 
 app_title: Homepage CMS
 logo:
-  src: /favicon.svg
+  src: /favicon.png
 
 # Required by the CMS even with no media storage. public/media/ is the gitignored local
 # mirror of R2; with the default storage off, nothing is uploaded there.
