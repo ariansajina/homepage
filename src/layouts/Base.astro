@@ -11,6 +11,7 @@ import "../styles/decks.css";
 import Player from "../components/Player.astro";
 import NextDeck from "../components/NextDeck.astro";
 import { media } from "../lib/media";
+import { analytics } from "../lib/analytics";
 
 interface Props {
   title?: string;
@@ -86,6 +87,18 @@ const personJsonLd =
         true,
       );
     </script>
+    {/* Cookieless visit counting (src/lib/analytics.ts); absent unless UMAMI_WEBSITE_ID
+        is set. Identical on every page, so the client router keeps it across swaps. */}
+    {analytics && (
+      <script
+        is:inline
+        defer
+        src={analytics.scriptUrl}
+        data-website-id={analytics.websiteId}
+        data-domains={analytics.domain}
+        data-do-not-track="true"
+      />
+    )}
   </head>
   <body>
     <slot />
