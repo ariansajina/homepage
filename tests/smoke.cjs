@@ -69,6 +69,20 @@ async function check(name, fn) {
 const expect = (ok, message) => {
   if (!ok) throw new Error(message);
 };
+// Follow a link through the client router and wait until the new page's scripts have set
+// it up. The URL changes before that (in dev, Vite may still be compiling the page's
+// modules), so waiting for the URL alone lets a test act on handlers that aren't there yet.
+async function navigate(page, selector) {
+  const loaded = page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        document.addEventListener("astro:page-load", () => resolve(), { once: true });
+        setTimeout(() => reject(new Error("astro:page-load did not fire within 15 s")), 15000);
+      }),
+  );
+  await page.click(selector);
+  await loaded;
+}
 
 async function main() {
   const { chromium } = loadPlaywright();
@@ -165,8 +179,8 @@ async function main() {
         const page = await desktop.newPage();
         watch(page);
         await page.goto(`${BASE}/`, { waitUntil: "load" });
-        await page.click('.menu a[href="/dances/"]');
-        await page.waitForURL("**/dances/");
+        await navigate(page, '.menu a[href="/dances/"]');
+        expect(page.url().endsWith("/dances/"), `ended up at ${page.url()}`);
         await page.click("[data-dance]");
         const open = () => page.$eval("[data-dance-dialog]", (d) => d.open);
         expect(await open(), "the dialog did not open");
@@ -200,8 +214,8 @@ async function main() {
           const page = await desktop.newPage();
           watch(page);
           await page.goto(`${BASE}/`, { waitUntil: "load" });
-          await page.click('.menu a[href="/conversations/"]');
-          await page.waitForURL("**/conversations/");
+          await navigate(page, '.menu a[href="/conversations/"]');
+          expect(page.url().endsWith("/conversations/"), `ended up at ${page.url()}`);
           const spines = page.locator(".book summary");
           await spines.nth(0).click();
           await spines.nth(1).click();
