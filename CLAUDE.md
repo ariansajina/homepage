@@ -93,7 +93,8 @@ already there.
 
 - **Never commit media.** Videos, audio and photos go to R2. `public/media/` is the local
   mirror, gitignored except its README. The only committed images are the coastline mask
-  (it must be same-origin, because the stain reads its pixels) and the favicon.
+  (it must be same-origin, because the stain reads its pixels) and the site icons
+  (`favicon.ico`, `favicon.png`, `apple-touch-icon.png`: browsers fetch them from the site).
 - Content stores R2 **keys** (`dances/solo.mp4`), never full URLs.
 - Tweakable values belong in `src/config/landing.yaml` (with a schema entry), not as
   constants in scripts. Pass config from the `.astro` page to scripts through `data-*`

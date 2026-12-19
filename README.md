@@ -153,6 +153,7 @@ landing/juga.mp4
 landing/juga-frame.mp4
 about/arian.jpg
 about/arian.png
+share/arian.png
 letters/email.png
 letters/use-signal.png
 letters/breaking-olympics-1.png
