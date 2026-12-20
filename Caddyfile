@@ -7,6 +7,13 @@
 
 :{$PORT:8080} {
 	root * /srv
+
+	# One address per page: www.<domain> redirects permanently to <domain>, keeping the
+	# path. Analytics only counts the bare domain (SITE_URL's host), so this also keeps
+	# www visits from going uncounted.
+	@www header_regexp www Host ^www\.(.+)$
+	redir @www https://{re.www.1}{uri} permanent
+
 	encode zstd gzip
 
 	# Hashed build assets never change; everything else revalidates.
@@ -16,6 +23,9 @@
 	header {
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
+		# Browsers use HTTPS only for this host for a year. No includeSubDomains, so
+		# other subdomains are not bound by it.
+		Strict-Transport-Security "max-age=31536000"
 	}
 
 	file_server

@@ -16,7 +16,7 @@ import { analytics } from "../lib/analytics";
 interface Props {
   title?: string;
   description?: string;
-  /** Share image (a media URL). Defaults to the portrait from the about page. */
+  /** Share image (a media URL). Defaults to the figure from the site icon. */
   image?: string;
   /** Keep the page out of search engines (the 404 page). */
   noindex?: boolean;
@@ -29,10 +29,12 @@ const {
   image,
   noindex = false,
 } = Astro.props;
-// Link previews: a page's own image is shown large; other pages get the portrait as a
-// small thumbnail. Share images must be absolute URLs.
-// Same file the about page shows (about/arian.png), so the two never drift apart.
-const DEFAULT_IMAGE = media("about/arian.png");
+// Link previews: a page's own image is shown large; other pages get the icon's figure
+// as a square thumbnail. Share images must be absolute URLs.
+// The figure from the site icon, centred on a 1200x1200 white square (1-bit, crisp).
+const DEFAULT_IMAGE = media("share/arian.png");
+// The person's photo for search engines (structured data below): the about page's portrait.
+const PORTRAIT = media("about/arian.png");
 const absolute = (url: string) => (Astro.site ? new URL(url, Astro.site).href : url);
 const shareImage = absolute(image || DEFAULT_IMAGE);
 const card = image ? "summary_large_image" : "summary";
@@ -51,7 +53,7 @@ const personJsonLd =
         "@type": "Person",
         name: NAME,
         url: new URL("/", Astro.site).href,
-        image: absolute(DEFAULT_IMAGE),
+        image: absolute(PORTRAIT),
         jobTitle: "Dancer and performer",
         homeLocation: { "@type": "Place", name: "Copenhagen" },
         ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
@@ -76,7 +78,11 @@ const personJsonLd =
     <meta property="og:image" content={shareImage} />
     <meta name="twitter:card" content={card} />
     {personJsonLd && <script type="application/ld+json" set:html={personJsonLd} />}
-    <link rel="icon" href="/favicon.png" type="image/png" />
+    {/* The figure from the share image. favicon.ico holds 16, 32 and 48 px versions
+        with a little extra contrast, so the figure still reads at tab size. */}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <ClientRouter fallback="swap" />
     {/* Inline and in the head so it is listening before any <img> can fail; the document
         survives client-router swaps, so this runs once and covers every page. */}
