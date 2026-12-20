@@ -174,7 +174,7 @@ async function main() {
     });
 
     await check(
-      "dances: a card opens the dialog after client-side navigation, asks for full screen on an element that may have it; close closes it",
+      "dances: a card opens the dialog after client-side navigation, stays in the browser on a desktop; close closes it",
       async () => {
         const page = await desktop.newPage();
         watch(page);
@@ -194,10 +194,31 @@ async function main() {
         const open = () => page.$eval("[data-dance-dialog]", (d) => d.open);
         expect(await open(), "the dialog did not open");
         const asked = await page.evaluate(() => window.__fullscreenAsked);
-        expect(asked.length === 1, `full screen asked ${asked.length} times`);
-        expect(asked[0] !== "DIALOG", "full screen asked for the <dialog>, which browsers refuse");
+        expect(asked.length === 0, `full screen asked on a desktop (${asked.join(", ")})`);
         await page.click("[data-dance-close]");
         expect(!(await open()), "the dialog did not close");
+        await page.close();
+      },
+    );
+
+    await check(
+      "dances: on a phone a card asks for full screen on an element that may have it",
+      async () => {
+        const page = await phone.newPage();
+        watch(page);
+        await page.addInitScript(() => {
+          window.__fullscreenAsked = [];
+          Element.prototype.requestFullscreen = function () {
+            window.__fullscreenAsked.push(this.tagName);
+            return Promise.reject(new TypeError("not in a headless test"));
+          };
+        });
+        await page.goto(`${BASE}/dances/`, { waitUntil: "load" });
+        await page.click("[data-dance]");
+        expect(await page.$eval("[data-dance-dialog]", (d) => d.open), "the dialog did not open");
+        const asked = await page.evaluate(() => window.__fullscreenAsked);
+        expect(asked.length === 1, `full screen asked ${asked.length} times`);
+        expect(asked[0] !== "DIALOG", "full screen asked for the <dialog>, which browsers refuse");
         await page.close();
       },
     );

@@ -1,8 +1,9 @@
-// Dances grid: one video open at a time, played in a modal <dialog> that goes full screen.
-// The dialog's stage asks for full screen (browsers refuse it for a <dialog> itself); an
-// iPhone, which can only show a <video> full screen, plays it in its own full-screen
-// player instead. Playing a video pauses the music; closing it (button, Esc, or leaving
-// full screen) lets the music pick up where it stopped.
+// Dances grid: one video open at a time, played in a modal <dialog> that fills the window.
+// On a desktop (a mouse or trackpad) it stays in the browser. On a phone or tablet it goes
+// full screen: the dialog's stage asks for it (browsers refuse it for a <dialog> itself),
+// and an iPhone, which can only show a <video> full screen, plays it in its own
+// full-screen player instead. Playing a video pauses the music; closing it (button, Esc,
+// or leaving full screen) lets the music pick up where it stopped.
 //
 // Analytics (src/scripts/track.ts), each with { dance } = the title: "dance-play" once
 // each time a dance with a video is opened (pausing and resuming inside the player is not
@@ -25,6 +26,7 @@ function setup() {
   };
 
   let current = "";
+  const desktop = matchMedia("(hover: hover) and (pointer: fine)");
 
   const open = (d: Dance) => {
     current = d.title;
@@ -37,7 +39,7 @@ function setup() {
       video.src = d.video;
     }
     dialog.showModal();
-    stage.requestFullscreen?.().catch(() => {});
+    if (!desktop.matches) stage.requestFullscreen?.().catch(() => {});
     if (has) {
       track("dance-play", { dance: d.title });
       video.play().catch(() => {});
