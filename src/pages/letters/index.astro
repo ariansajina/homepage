@@ -55,6 +55,18 @@ const letters = await sortedLetters();
     line-height: 1.5;
     text-transform: lowercase;
   }
+  /* Desktop: the list sits in the same centred column as a letter's text
+     (.letter in [slug].astro: max-width 33em at 20px = 660px). Phones keep
+     the top-left list. */
+  @media (min-width: 601px) {
+    .letters-view {
+      justify-content: center;
+    }
+    .letters {
+      width: 100%;
+      max-width: 660px;
+    }
+  }
   .letters li {
     margin: 0;
   }
