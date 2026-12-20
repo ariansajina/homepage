@@ -52,7 +52,7 @@ Notes:
 4. More recently subpoenaed again in [March 2026](https://signal.org/bigbrother/district-of-columbia/) and [November 2026](https://signal.org/bigbrother/district-of-columbia-2/).
 5. The so-called [Cold Start Problem](https://www.coldstart.com/) of digital social networks.
 
-_I initially circulated a version of this text to my friends some years ago. Some converts, eventually growing tired themselves of having the same conversation again, grabbed it and circulated it further. With that impetus, I felt emboldened to make the text available here._
+_I initially circulated a version of this text to my friends some years ago. Some converts, eventually growing tired themselves of having the same conversation again, grabbed it and circulated it further. With that, I felt emboldened to make the text available here._
 
 _Since then, the text has unfortunately both aged very well (collective privacy is as important as ever) and gone completely out of touch (it was written pre-ChatGPT). Still, I think the sentiment behind it remains relevant, so I'll try to keep it alive here: correcting the text with annotations and links where needed, and floating updates to the extent I manage._
 
