@@ -46,7 +46,7 @@ Happy messaging.
 
 Notes:
 
-1. This is no longer correct: Meta rolled out end-to-end encryption for Messenger in December 2023. However, in May 2026 they removed end-to-end encryption for Instagram DMs. So what I say here still applies to Instagram, while Messenger is close to WhatsApp.
+1. This is no longer correct: Meta rolled out end-to-end encryption for Messenger in December 2023. However, in May 2026 they removed end-to-end encryption for Instagram DMs. So what I say here still applies to Instagram, while Messenger is now similar to WhatsApp.
 2. AI is challenging this assumption. In December 2026, [the NSA issued advice](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) for an immediate push towards post-quantum cryptography. Signal is already substantially quantum-resistant; WhatsApp and Messenger are not. Roughly, this means they are vulnerable to harvest-now-decrypt-later attacks: if someone is recording the encrypted messages now, once the mathematical problem that makes them hard to decrypt is solved, they can read the entire history of messages.
 3. Linking WhatsApp to other Meta accounts is off globally by default. Outside the EU, Meta has more freedom to combine data across Facebook and Instagram. In the EU, the law requires the user’s permission first.
 4. More recently subpoenaed again in [March 2026](https://signal.org/bigbrother/district-of-columbia/) and [November 2026](https://signal.org/bigbrother/district-of-columbia-2/).
