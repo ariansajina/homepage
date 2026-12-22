@@ -1,0 +1,123 @@
+/* Notes in Markdown text, for every page that renders some (letters, works, about): the
+   page gives the element around its text the class "notes".
+
+   "[n]" links to its note and shows it in a pop-up on hover: in the right
+   margin when there is room (data-side), else under the marker. Markup from
+   src/lib/footnotes.ts, placement and open/close from src/scripts/footnotes.ts. */
+.notes {
+  position: relative;
+}
+.notes .fn {
+  position: relative;
+}
+.notes a.fn-ref {
+  text-decoration: none;
+  scroll-margin-top: 80px;
+}
+.notes ol li[id] {
+  scroll-margin-top: 80px;
+}
+.notes a.fn-back {
+  text-decoration: none;
+  color: var(--muted);
+}
+.notes .fn-pop {
+  display: none;
+}
+@media (hover: hover) {
+  .notes a.fn-ref:hover,
+  .notes a.fn-back:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--ink);
+    color: var(--ink);
+  }
+  .notes .fn-pop {
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 0.5em);
+    left: 50%;
+    transform: translateX(calc(-50% + var(--fn-shift, 0px)));
+    box-sizing: border-box;
+    width: min(390px, calc(100vw - 32px));
+    padding: 16px 20px;
+    background: var(--paper);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    font-family: inherit;
+    font-size: min(16px, 1em);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.55;
+    color: #333;
+    text-align: left;
+    text-indent: 0;
+    white-space: normal;
+    transition:
+      opacity 0.12s var(--ease),
+      visibility 0s linear 0.12s;
+  }
+  /* Bridges the gap under the marker, so the pointer can move into the pop-up. */
+  .notes .fn-pop::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 0.6em;
+  }
+  .notes .fn[data-above] .fn-pop {
+    top: auto;
+    bottom: calc(100% + 0.5em);
+  }
+  .notes .fn[data-above] .fn-pop::before {
+    bottom: auto;
+    top: 100%;
+  }
+  /* In the margin: placed against the column (.notes), not the marker. */
+  .notes .fn[data-side] {
+    position: static;
+  }
+  .notes .fn[data-side] .fn-pop {
+    top: var(--fn-top, 0);
+    bottom: auto;
+    left: calc(100% + var(--fn-gap, 40px));
+    transform: none;
+    width: var(--fn-width, 320px);
+  }
+  .notes .fn[data-side] .fn-pop::before {
+    display: none;
+  }
+  .notes .fn:not([data-dismissed]):hover .fn-pop,
+  .notes .fn[data-open]:not([data-dismissed]) .fn-pop,
+  .notes .fn:not([data-dismissed]):has(.fn-ref:focus-visible) .fn-pop {
+    visibility: visible;
+    opacity: 1;
+    transition:
+      opacity 0.12s var(--ease),
+      visibility 0s;
+  }
+}
+@media (hover: hover) {
+  /* Closed because another note opened: go at once, so the two never overlap. */
+  .notes .fn[data-snap] .fn-pop {
+    transition: none;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  .notes .fn-pop {
+    transition: none !important;
+  }
+}
+.notes .fn-num {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+.notes .fn-block {
+  display: block;
+}
+.notes .fn-block + .fn-block {
+  margin-top: 0.6em;
+}

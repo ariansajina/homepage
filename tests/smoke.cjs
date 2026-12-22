@@ -330,6 +330,11 @@ async function main() {
       expect(await meta('meta[property="og:image"]'), "no og:image on /works/");
       expect((await meta('meta[name="twitter:card"]')) === "summary", "no twitter:card on /works/");
       expect((await meta('meta[name="robots"]')) === null, "/works/ is noindex");
+      await page.goto(`${BASE}/works/unisono/`, { waitUntil: "load" });
+      const image = await meta('meta[property="og:image"]');
+      expect(image?.endsWith("works/unisono-1.jpg"), `a work's og:image is ${image}`);
+      const text = await meta('meta[name="description"]');
+      expect(text?.startsWith("Unisono "), `a work's description is "${text}"`);
       const res = await page.goto(`${BASE}/no-such-page/`, { waitUntil: "load" });
       expect(res.status() === 404, `unknown path: HTTP ${res.status()}`);
       expect((await meta('meta[name="robots"]')) === "noindex", "the 404 page is not noindex");

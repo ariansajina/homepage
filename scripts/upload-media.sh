@@ -13,6 +13,9 @@
 # loaded automatically. Extra arguments go to `aws s3 sync`, e.g.
 #   scripts/upload-media.sh --dryrun                       # show what would be sent
 #   scripts/upload-media.sh --exclude "dances/*.mp4"       # skip the big dance clips
+#
+# Files are cached for a day: keys don't change when a file is replaced, so a longer time
+# would keep showing the old one. To show a replacement at once, give it a new key.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 if [ -f "$root/.env.r2" ]; then set -a; . "$root/.env.r2"; set +a; fi
@@ -23,5 +26,5 @@ AWS_DEFAULT_REGION=auto aws s3 sync "$src" "s3://$R2_BUCKET" \
   --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \
   --exclude ".*" \
   --exclude "README.md" \
-  --cache-control "public, max-age=31536000" \
+  --cache-control "public, max-age=86400" \
   "$@"

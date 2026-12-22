@@ -1,4 +1,5 @@
-// Note pop-ups (markup from src/lib/footnotes.ts, styles in the letter page).
+// Note pop-ups (markup from src/lib/footnotes.ts, styles in src/styles/footnotes.css).
+// Runs on every page with a ".notes" text column.
 //
 // On a wide screen the note opens in the right margin, level with the line of its "[n]"
 // (data-side). Without room there it opens under the marker, shifted sideways near a
@@ -7,6 +8,9 @@
 // A note opens on hover or keyboard focus of its "[n]" and stays open for a moment after
 // the pointer leaves, so the pointer can cross the text to reach it and click its links.
 // Opening one note closes the others. Escape hides it until the pointer or focus leaves.
+
+import { onPageLoad } from "./page-load";
+
 const EDGE = 16; // keep pop-ups this far from the window's edges
 const GAP = 40; // between the text column and a margin note
 const SIDE_MAX = 340; // widest margin note, padding included
@@ -46,7 +50,7 @@ function place(fn: HTMLElement, column: HTMLElement) {
   if (r.bottom > window.innerHeight - EDGE && marker.top - r.height > EDGE) fn.dataset.above = "";
 }
 
-export function setupFootnotes(column: HTMLElement | null) {
+function setupFootnotes(column: HTMLElement | null) {
   if (!column) return;
   const all = [...column.querySelectorAll<HTMLElement>(".fn")];
   const timers = new WeakMap<HTMLElement, number>();
@@ -87,3 +91,5 @@ export function setupFootnotes(column: HTMLElement | null) {
     });
   }
 }
+
+onPageLoad(() => setupFootnotes(document.querySelector<HTMLElement>(".notes")));

@@ -61,15 +61,16 @@ Inside a letter, media goes in the Markdown as HTML, e.g.
 `<figure class="wide"><img src="https://media.example.com/letters/x.jpg" alt="…"><figcaption>…</figcaption></figure>`
 (`wide` reaches past the text column, `pair` puts two side by side).
 
-Notes: write `[1]` in the text, and end the letter with a paragraph that says `Notes:`
+Notes (in letters, works and the about text): write `[1]` in the text, and end it with a paragraph that says `Notes:`
 followed by a numbered list (see `breaking-olympics.md`). Each `[n]` then links to its
 note and shows it in a pop-up on hover, and each note links back. Without a `Notes:` list,
 `[n]` stays plain text.
 
 A letter's `cover` takes `type` (`image` or `video`), `src` (R2 key), `alt`, and optionally
 `caption`. For an image, also give its pixel `width` and `height`, so the text doesn't
-jump when it loads. An image cover is also the letter's picture in link previews; every
-other page uses `about/arian.png` (the portrait on the About page).
+jump when it loads. An image cover is also the letter's picture in link previews, and a
+work's first photo is that work's; every other page uses `share/arian.png` (the figure from
+the site icon).
 
 ## Editing with the CMS
 
@@ -143,10 +144,17 @@ upgrade, change the version there.
 2. **Reference** the key in content (`video: dances/solo.mp4`, `poster: dances/solo-poster.jpg`).
 3. **Upload** `public/media/` to the bucket (only new/changed files are sent), with the AWS
    CLI and an R2 API token:
+
    ```bash
    export R2_ACCOUNT_ID=… R2_BUCKET=… AWS_ACCESS_KEY_ID=… AWS_SECRET_ACCESS_KEY=…
    scripts/upload-media.sh
    ```
+
+   Uploads are cached for a day, so a file replaced under the same key can show its old
+   version until then. To show it at once, use a new key. (Files uploaded before this rule
+   carry a one-year cache: to shorten it for them too, add a Cache Rule for the media domain
+   in Cloudflare, Browser TTL and Edge TTL → override → 1 day.)
+
    Or drag the files into the bucket in the Cloudflare dashboard, keeping the same paths.
 
 Files the site expects in the bucket today:

@@ -1,4 +1,5 @@
 ---
+import "../styles/footnotes.css";
 import Sub from "../layouts/Sub.astro";
 import { getEntry, render } from "astro:content";
 import { media } from "../lib/media";
@@ -18,7 +19,7 @@ const { Content } = await render(entry);
   <div class="view">
     <div class="about-wrap">
       <img class="about-img" src={photo} width="768" height="768" alt="Arian Šajina" />
-      <div class="txt about-text">
+      <div class="txt about-text notes">
         <Content />
         <p class="about-mail">
           <a href="mailto:reach.arian@pm.me">reach.arian@pm.me</a>
@@ -27,6 +28,10 @@ const { Content } = await render(entry);
     </div>
   </div>
 </Sub>
+
+<script>
+  import "../scripts/footnotes";
+</script>
 
 <style>
   .about-wrap {
