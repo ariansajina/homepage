@@ -3,7 +3,8 @@
 // full screen: the dialog's stage asks for it (browsers refuse it for a <dialog> itself),
 // and an iPhone, which can only show a <video> full screen, plays it in its own
 // full-screen player instead. Playing a video pauses the music; closing it (button, Esc,
-// or leaving full screen) lets the music pick up where it stopped.
+// or leaving full screen) lets the music pick up where it stopped. While a video is open the
+// media keys (keyboard, headphones, lock screen) play and pause it, not the music.
 //
 // Analytics (src/scripts/track.ts), each with { dance } = the title: "dance-play" once
 // each time a dance with a video is opened (pausing and resuming inside the player is not
@@ -13,6 +14,18 @@ import { onPageLoad } from "./page-load";
 import { track } from "./track";
 
 type Dance = { id: string; title: string; length: string; video: string; poster: string };
+
+// Point the media keys at the open video, or (null) let go of them. The player takes them
+// back on "music:resume".
+function setMediaKeys(video: HTMLVideoElement | null, title = "") {
+  if (!("mediaSession" in navigator)) return;
+  const ms = navigator.mediaSession;
+  ms.metadata = video ? new MediaMetadata({ title }) : null;
+  ms.setActionHandler("play", video ? () => void video.play().catch(() => {}) : null);
+  ms.setActionHandler("pause", video ? () => video.pause() : null);
+  ms.setActionHandler("previoustrack", null);
+  ms.setActionHandler("nexttrack", null);
+}
 
 function setup() {
   const dialog = document.querySelector<HTMLDialogElement>("[data-dance-dialog]");
@@ -41,6 +54,7 @@ function setup() {
     dialog.showModal();
     if (!desktop.matches) stage.requestFullscreen?.().catch(() => {});
     if (has) {
+      setMediaKeys(video, d.title);
       track("dance-play", { dance: d.title });
       video.play().catch(() => {});
     }
@@ -51,6 +65,7 @@ function setup() {
     video.removeAttribute("src");
     video.load();
     exitFullscreen();
+    setMediaKeys(null);
     window.dispatchEvent(new Event("music:resume"));
   });
   video.addEventListener("play", () => window.dispatchEvent(new Event("music:hold")));

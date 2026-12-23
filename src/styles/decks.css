@@ -20,10 +20,11 @@
 .ap-next {
   top: 56px;
 }
-html[data-barhide] .ap {
+/* Not while a control in it has keyboard focus, as with the top bar. */
+html[data-barhide] .ap:not(:has(:focus-visible)) {
   translate: 0 calc(-100% - 14px);
 }
-html[data-barhide] .ap-next {
+html[data-barhide] .ap-next:not(:has(:focus-visible)) {
   translate: 0 calc(-100% - 62px);
 }
 .ap-panel {

@@ -81,14 +81,16 @@ already there.
 - `src/lib/media.ts`: the only place that turns an R2 key into a URL (`PUBLIC_MEDIA_URL`,
   or `/media` in local dev → `public/media/`).
 - `src/lib/content.ts`: sorted works/letters, date formatting.
-- `src/lib/footnotes.ts`: letter notes (`[1]` + a trailing `Notes:` list → links and hover
+- `src/lib/excerpt.ts`: Markdown → plain-text start, for the works' meta descriptions.
+- `src/lib/footnotes.ts`: notes in letters, works and about (`[1]` + a trailing `Notes:` list → links and hover
   pop-ups), a Sätteri hast plugin set in `astro.config.mjs`. Pop-up styles are in
-  `src/pages/letters/[slug].astro`, placement in `src/scripts/footnotes.ts`.
+  `src/styles/footnotes.css`, placement in `src/scripts/footnotes.ts`.
 - `public/landing/coast-mask.png`: the coastline mask (committed; see below).
-- `tests/`: `stain-model.test.ts` and `footnotes.test.ts` (unit tests, `npm test`) and `smoke.cjs` (browser
+- `tests/`: `stain-model.test.ts`, `footnotes.test.ts` and `excerpt.test.ts` (unit tests, `npm test`) and `smoke.cjs` (browser
   smoke test, `npm run test:smoke`).
 - `scripts/encode-media.sh`, `scripts/upload-media.sh`: the media pipeline. Run locally,
   never in the build.
+- `.github/workflows/checks.yml`: the same checks plus the smoke test on GitHub, for pull requests and `main`.
 - `Dockerfile`, `Caddyfile`, `railway.json`: deployment.
 - `.claude/`: Claude Code hooks (`settings.json`, `hooks/`) and the `run-homepage` and `upload-media` skills.
 
@@ -108,7 +110,7 @@ already there.
   run), teardown in `astro:before-swap`. Never assume a fresh page.
 - Persisted elements (`#player`, `#next-deck`) are the same DOM nodes across
   navigations. Other scripts talk to the music through `window` events `music:hold` /
-  `music:resume`.
+  `music:resume`; `music:resume` also hands the media keys back to the player.
 - Colours, fonts and easing are tokens on `:root` in `src/styles/global.css`. Page
   styles live in the page's own `<style>`.
 - Honour `prefers-reduced-motion`. Keep every page working at phone width (breakpoint

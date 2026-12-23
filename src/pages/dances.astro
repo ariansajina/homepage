@@ -191,7 +191,7 @@ const backdrop = media("dances/backdrop.png");
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    padding: 16px 24px;
+    padding: 16px 12px;
     font-family: var(--sans);
     font-size: 14px;
     color: #cfcfcf;
@@ -205,15 +205,15 @@ const backdrop = media("dances/backdrop.png");
   .dovclose {
     background: none;
     border: 0;
-    padding: 12px 0 12px 12px;
+    padding: 12px;
     margin: 0;
     font: inherit;
     color: #fff;
     cursor: pointer;
   }
-  .dovclose:focus,
   .dovclose:focus-visible {
-    outline: none;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
   }
   /* The grid, with the photo centred underneath it. */
   .dlayout {

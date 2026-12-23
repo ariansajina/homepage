@@ -1,4 +1,4 @@
-// Footnotes for letters and works: a tree transform, run as a Sätteri (Astro's Markdown
+// Footnotes for all Markdown text (letters, works, about): a tree transform, run as a Sätteri (Astro's Markdown
 // processor) hast plugin, `footnotesPlugin`, wired in astro.config.mjs.
 //
 // Authors write notes the plain way, which survives any editor (the CMS included):
@@ -14,7 +14,7 @@
 // When a document ends its last ordered list right after a paragraph that reads "Notes"
 // or "Footnotes" (colon optional), every "[n]" in the text before it, with n a note in
 // that list, becomes a link to note n plus a copy of the note that pops up on hover (the
-// styles and the positioning script are in the letter page and src/scripts/footnotes.ts).
+// styles are in src/styles/footnotes.css, the positioning in src/scripts/footnotes.ts).
 // Each note gets an id and a link back to the first place it is cited. A document
 // without such a list is left alone, so "[2016]" in running text stays text.
 import type { Element, ElementContent, Root, RootContent, Text } from "hast";

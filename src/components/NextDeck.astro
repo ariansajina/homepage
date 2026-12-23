@@ -3,7 +3,9 @@
 // src/data/upcoming.yaml is empty. Behaviour: src/scripts/player.ts (shared deck logic).
 import { getCollection } from "astro:content";
 
-const items = (await getCollection("upcoming")).map(({ data }) => data);
+const items = (await getCollection("upcoming"))
+  .map(({ data }) => data)
+  .sort((a, b) => a.order - b.order);
 ---
 
 {items.length > 0 && (

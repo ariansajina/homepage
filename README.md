@@ -41,18 +41,18 @@ npm run format       # prettier
 
 Everything is files in this repo:
 
-| What                  | Where                                                                                                               |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Works                 | `src/content/works/<slug>.md`: front matter (title, year, date, credits, shows, link) + a one-paragraph description |
-| Letters               | `src/content/letters/<slug>.md`: front matter (title, published, edited?, description, cover?) + Markdown body      |
-| Dances                | `src/data/dances.yaml` (title, length, `video` + `poster` R2 keys; empty video = grey placeholder)                  |
-| Conversations         | `src/data/conversations.yaml` (title, by, kind, note, optional `href` and `pics`; shelf order = file order)         |
-| Music                 | `src/data/tracks.yaml` (play order; `src` = R2 key)                                                                 |
-| Where to find me next | `src/data/upcoming.yaml` (empty list hides the button)                                                              |
-| CMS                   | `src/config/cms.yml` (the forms at `/admin/`; see [Editing with the CMS](#editing-with-the-cms))                    |
-| About                 | `src/pages/about.astro`                                                                                             |
-| Landing words         | `src/config/landing.yaml`                                                                                           |
-| Feature flags         | Env vars (see `.env.example`): `FEATURE_TRACES=true` shows the Conversations page; unset or `false` hides it        |
+| What                  | Where                                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Works                 | `src/content/works/<slug>.md`: front matter (title, year, date, links, credits, shows, photos) + a short description      |
+| Letters               | `src/content/letters/<slug>.md`: front matter (title, published, edited?, description?, cover?, closing?) + Markdown body |
+| Dances                | `src/data/dances.yaml` (title, length, `video` + `poster` R2 keys; empty video = grey placeholder)                        |
+| Conversations         | `src/data/conversations.yaml` (title, by, kind, note, optional `href` and `pics`; shelf order = file order)               |
+| Music                 | `src/data/tracks.yaml` (play order; `src` = R2 key)                                                                       |
+| Where to find me next | `src/data/upcoming.yaml` (empty list hides the button)                                                                    |
+| CMS                   | `src/config/cms.yml` (the forms at `/admin/`; see [Editing with the CMS](#editing-with-the-cms))                          |
+| About                 | `src/content/about.md`                                                                                                    |
+| Landing words         | `src/config/landing.yaml`                                                                                                 |
+| Feature flags         | Env vars (see `.env.example`): `FEATURE_TRACES=true` shows the Conversations page; unset or `false` hides it              |
 
 Media fields hold an R2 **key** such as `dances/sprezzatura.mp4`, never a full URL;
 `src/lib/media.ts` turns it into a URL.
@@ -61,15 +61,16 @@ Inside a letter, media goes in the Markdown as HTML, e.g.
 `<figure class="wide"><img src="https://media.example.com/letters/x.jpg" alt="…"><figcaption>…</figcaption></figure>`
 (`wide` reaches past the text column, `pair` puts two side by side).
 
-Notes: write `[1]` in the text, and end the letter with a paragraph that says `Notes:`
+Notes (in letters, works and the about text): write `[1]` in the text, and end it with a paragraph that says `Notes:`
 followed by a numbered list (see `breaking-olympics.md`). Each `[n]` then links to its
 note and shows it in a pop-up on hover, and each note links back. Without a `Notes:` list,
 `[n]` stays plain text.
 
 A letter's `cover` takes `type` (`image` or `video`), `src` (R2 key), `alt`, and optionally
 `caption`. For an image, also give its pixel `width` and `height`, so the text doesn't
-jump when it loads. An image cover is also the letter's picture in link previews; every
-other page uses `about/arian.png` (the portrait on the About page).
+jump when it loads. An image cover is also the letter's picture in link previews, and a
+work's first photo is that work's; every other page uses `share/arian.png` (the figure from
+the site icon).
 
 ## Editing with the CMS
 
@@ -122,7 +123,7 @@ access to the repo can sign in. Until `CMS_AUTH_URL` is set, `/admin/` offers on
 this repo).
 
 The CMS itself loads from unpkg at a pinned version (`src/pages/admin/index.astro`); to
-upgrade, change the version there.
+upgrade, change the version and its `integrity` hash there (the command is in that file).
 
 ## Media on R2
 
@@ -143,29 +144,32 @@ upgrade, change the version there.
 2. **Reference** the key in content (`video: dances/solo.mp4`, `poster: dances/solo-poster.jpg`).
 3. **Upload** `public/media/` to the bucket (only new/changed files are sent), with the AWS
    CLI and an R2 API token:
+
    ```bash
    export R2_ACCOUNT_ID=… R2_BUCKET=… AWS_ACCESS_KEY_ID=… AWS_SECRET_ACCESS_KEY=…
    scripts/upload-media.sh
    ```
+
+   Uploads are cached for a day, so a file replaced under the same key can show its old
+   version until then. To show it at once, use a new key. (Files uploaded before this rule
+   carry a one-year cache: to shorten it for them too, add a Cache Rule for the media domain
+   in Cloudflare, Browser TTL and Edge TTL → override → 1 day.)
+
    Or drag the files into the bucket in the Cloudflare dashboard, keeping the same paths.
 
-Files the site expects in the bucket today:
+Files the site expects in the bucket:
+
+- Every key named in the content: `src/content/` (work photos, letter images), `src/data/`
+  (dances and their posters, music, conversation pictures).
+- The keys named in the pages themselves:
 
 ```
-landing/background.webm
-landing/background.mp4
-landing/juga.mp4
-landing/juga-frame.mp4
-about/arian.jpg
+landing/juga-frame.mp4      # src/config/landing.yaml
 about/arian.png
 share/arian.png
 letters/email.png
-letters/use-signal.png
-letters/breaking-olympics-1.png
-letters/breaking-olympics-2.png
 works/delaj-loop.mp4
-music/da-smo-se-ranije-sreli.mp3
-music/tesko-mi-je-zaboravit-tebe.mp3
+dances/backdrop.png
 ```
 
 The coastline mask (`public/landing/coast-mask.png`) stays in the repo: it is applied to
@@ -208,3 +212,8 @@ The site builds to static files and is served by Caddy (`Dockerfile`, `Caddyfile
    can issue the certificate).
 
 Every push to the default branch redeploys.
+
+GitHub Actions (`.github/workflows/checks.yml`) runs the type check, unit tests, build and
+browser smoke test on every pull request and every push to `main`, CMS saves included. By
+itself it only reports: to keep a failing commit off the live site, turn on **Wait for CI**
+in Railway → service → Settings.

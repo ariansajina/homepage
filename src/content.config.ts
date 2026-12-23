@@ -3,6 +3,14 @@ import { z } from "astro/zod";
 import { glob, file } from "astro/loaders";
 import { parse as parseYaml } from "yaml";
 
+// The file loader hands entries back sorted by id, so this parser records each one's place
+// in the file as `order`; pages sort by it. An empty file is an empty list.
+const inFileOrder = (text: string) =>
+  ((parseYaml(text) ?? []) as Record<string, unknown>[]).map((entry, order) => ({
+    ...entry,
+    order,
+  }));
+
 // Works: one Markdown file per work; the body is the short description.
 // Newest first is derived from `date` (the earliest date of the work).
 const works = defineCollection({
@@ -75,12 +83,10 @@ const about = defineCollection({
 });
 
 // Dances: short videos (1–5 min). `video` and `poster` are R2 keys; empty = placeholder.
-// Shown in file order (set by dragging items in the CMS). The loader hands entries back
-// sorted by id, so the parser records each one's place in the file as `order`.
+// Shown in file order (set by dragging items in the CMS).
 const dances = defineCollection({
   loader: file("src/data/dances.yaml", {
-    parser: (text) =>
-      (parseYaml(text) as Record<string, unknown>[]).map((entry, order) => ({ ...entry, order })),
+    parser: inFileOrder,
   }),
   schema: z.object({
     order: z.number().int(),
@@ -92,12 +98,9 @@ const dances = defineCollection({
 });
 
 // Music for the player, in play order. `src` is an R2 key.
-// The loader hands entries back sorted by id, so the parser records each one's place in the
-// file as `order`; the player sorts by it to keep the play order.
 const tracks = defineCollection({
   loader: file("src/data/tracks.yaml", {
-    parser: (text) =>
-      (parseYaml(text) as Record<string, unknown>[]).map((entry, order) => ({ ...entry, order })),
+    parser: inFileOrder,
   }),
   schema: z.object({
     order: z.number().int(),
@@ -109,18 +112,16 @@ const tracks = defineCollection({
 
 // "Where to find me next", soonest first. The corner button hides when this is empty.
 const upcoming = defineCollection({
-  loader: file("src/data/upcoming.yaml"),
-  schema: z.object({ title: z.string(), where: z.string() }),
+  loader: file("src/data/upcoming.yaml", { parser: inFileOrder }),
+  schema: z.object({ order: z.number().int(), title: z.string(), where: z.string() }),
 });
 
-// Conversations: the shelf of books, films, podcasts and pages, in curated order. The
-// loader hands entries back sorted by id, so the parser records each one's place in the
-// file as `order`.
+// Conversations: the shelf of books, films, podcasts and pages, in curated order
+// (the file's).
 export const conversationKinds = ["books", "films", "podcasts", "pages"] as const;
 const conversations = defineCollection({
   loader: file("src/data/conversations.yaml", {
-    parser: (text) =>
-      (parseYaml(text) as Record<string, unknown>[]).map((entry, order) => ({ ...entry, order })),
+    parser: inFileOrder,
   }),
   schema: z.object({
     order: z.number().int(),

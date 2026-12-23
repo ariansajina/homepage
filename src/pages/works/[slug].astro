@@ -1,8 +1,10 @@
 ---
 import { render } from "astro:content";
+import "../../styles/footnotes.css";
 import Sub from "../../layouts/Sub.astro";
 import { sortedWorks } from "../../lib/content";
 import { media } from "../../lib/media";
+import { excerpt } from "../../lib/excerpt";
 
 export async function getStaticPaths() {
   return (await sortedWorks()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
@@ -12,7 +14,9 @@ const { entry } = Astro.props;
 const w = entry.data;
 const { Content } = await render(entry);
 // Falls back to the site's default description when the work has no text.
-const description = (entry.body ?? "").replace(/\s+/g, " ").trim().slice(0, 160) || undefined;
+const description = excerpt(entry.body ?? "") || undefined;
+// The first photo is the cover: link previews show it.
+const cover = media(w.photos[0]?.src) || undefined;
 
 // Justified rows (desktop): photos are grouped so each row's summed aspect ratio comes
 // close to TARGET. In a row every photo grows in proportion to its ratio, so all photos
@@ -54,12 +58,12 @@ if (row.length) {
 }
 ---
 
-<Sub title={w.title} description={description} back="/works/" showHome>
+<Sub title={w.title} description={description} image={cover} back="/works/" showHome>
   <div class="view">
     <article class="work">
       <h1>{w.title}</h1>
       <p class="year">{w.year}</p>
-      <div class="txt text">
+      <div class="txt text notes">
         <Content />
       </div>
       {w.photos.length > 0 && (
@@ -128,6 +132,10 @@ if (row.length) {
   </div>
 </Sub>
 
+<script>
+  import "../../scripts/footnotes";
+</script>
+
 <style>
   .work {
     width: 100%;
@@ -164,6 +172,16 @@ if (row.length) {
     padding-left: 1em;
     border-left: 1px solid var(--muted);
     color: var(--muted);
+  }
+  .text :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 1.6em 0;
+  }
+  .text :global(ol),
+  .text :global(ul) {
+    margin: 1em 0 0;
+    padding-left: 1.3em;
   }
   .photos,
   .row {
