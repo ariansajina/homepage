@@ -2,6 +2,10 @@
 // Sveltia CMS (https://sveltiacms.app): a standalone page, no site layout. Its config is
 // src/config/cms.yml, served at /admin/config.yml. The CMS version is pinned below; to
 // upgrade, change it and read https://github.com/sveltia/sveltia-cms/releases.
+// The page handles a GitHub token that can write to main, so the browser only runs the
+// script if it matches the hash below. A new version needs a new hash:
+//   curl -s https://unpkg.com/@sveltia/cms@<version>/dist/sveltia-cms.js |
+//     openssl dgst -sha384 -binary | base64 -w0
 ---
 
 <!doctype html>
@@ -13,7 +17,12 @@
     <title>Homepage CMS</title>
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link href="/admin/config.yml" type="application/yaml" rel="cms-config-url" />
-    <script is:inline src="https://unpkg.com/@sveltia/cms@0.258.1/dist/sveltia-cms.js"></script>
+    <script
+      is:inline
+      src="https://unpkg.com/@sveltia/cms@0.258.1/dist/sveltia-cms.js"
+      integrity="sha384-de/3M+uPwFt49OFqCPX3PaI93kBil3RI4m0yXHFuvBIBQcAWDnH3FDZu6P8y7vEL"
+      crossorigin="anonymous"
+    ></script>
   </head>
   <body></body>
 </html>

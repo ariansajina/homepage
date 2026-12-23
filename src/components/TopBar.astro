@@ -51,7 +51,8 @@ const { back, backText, showHome = false } = Astro.props;
   :global(html[data-baredge]) .topbar {
     box-shadow: 0 1px 0 #ececec;
   }
-  :global(html[data-barhide]) .topbar {
+  /* Not while a link in it has keyboard focus: the visitor must see where they are. */
+  :global(html[data-barhide]) .topbar:not(:has(:focus-visible)) {
     transform: translateY(-100%);
     box-shadow: none;
   }

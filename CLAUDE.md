@@ -90,6 +90,7 @@ already there.
   smoke test, `npm run test:smoke`).
 - `scripts/encode-media.sh`, `scripts/upload-media.sh`: the media pipeline. Run locally,
   never in the build.
+- `.github/workflows/checks.yml`: the same checks plus the smoke test on GitHub, for pull requests and `main`.
 - `Dockerfile`, `Caddyfile`, `railway.json`: deployment.
 - `.claude/`: Claude Code hooks (`settings.json`, `hooks/`) and the `run-homepage` and `upload-media` skills.
 
@@ -109,7 +110,7 @@ already there.
   run), teardown in `astro:before-swap`. Never assume a fresh page.
 - Persisted elements (`#player`, `#next-deck`) are the same DOM nodes across
   navigations. Other scripts talk to the music through `window` events `music:hold` /
-  `music:resume`.
+  `music:resume`; `music:resume` also hands the media keys back to the player.
 - Colours, fonts and easing are tokens on `:root` in `src/styles/global.css`. Page
   styles live in the page's own `<style>`.
 - Honour `prefers-reduced-motion`. Keep every page working at phone width (breakpoint

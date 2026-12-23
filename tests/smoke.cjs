@@ -39,10 +39,16 @@ function loadPlaywright() {
 }
 
 async function startServer() {
+  // Astro would quietly take another port, and the test would then check the wrong server.
+  if (await fetch(`${BASE}/`, { signal: AbortSignal.timeout(3000) }).catch(() => null))
+    throw new Error(`something already runs on ${BASE}: stop it first`);
   const child = spawn(
     path.join(ROOT, "node_modules/.bin/astro"),
-    ["dev", "--port", String(PORT), "--host", "127.0.0.1"],
-    { cwd: ROOT, stdio: "ignore" },
+    // --ignore-lock: also with a dev server open on another port.
+    ["dev", "--port", String(PORT), "--host", "127.0.0.1", "--ignore-lock"],
+    // Under an AI agent Astro moves its dev server to the background, out of reach of the
+    // kill() below; this variable (set by Astro on that copy) keeps it a child of ours.
+    { cwd: ROOT, stdio: "ignore", env: { ...process.env, ASTRO_DEV_BACKGROUND: "1" } },
   );
   for (let i = 0; i < 60; i++) {
     await new Promise((r) => setTimeout(r, 500));
@@ -200,6 +206,61 @@ async function main() {
         await page.close();
       },
     );
+
+    await check("dances: media keys drive the open video, then the music again", async () => {
+      const page = await desktop.newPage();
+      watch(page);
+      await page.addInitScript(() => {
+        window.__keys = {};
+        MediaSession.prototype.setActionHandler = (name, fn) => (window.__keys[name] = fn);
+        window.__calls = [];
+        for (const name of ["play", "pause"])
+          HTMLMediaElement.prototype[name] = function () {
+            window.__calls.push(`${this.tagName} ${name}`);
+            return Promise.resolve();
+          };
+      });
+      await page.goto(`${BASE}/dances/`, { waitUntil: "load" });
+      const press = (key) =>
+        page.evaluate((k) => {
+          window.__calls = [];
+          window.__keys[k]?.();
+          return window.__calls.join();
+        }, key);
+      await page.click("[data-dance]");
+      expect((await press("play")) === "VIDEO play", "play does not play the video");
+      expect((await press("pause")) === "VIDEO pause", "pause does not pause the video");
+      expect((await press("nexttrack")) === "", "next track still works during a video");
+      await page.click("[data-dance-close]");
+      await page.waitForTimeout(100);
+      expect((await press("play")) === "AUDIO play", "play does not play the music afterwards");
+      await page.close();
+    });
+
+    await check("keyboard: the focused control shows (top bar, dance close button)", async () => {
+      const page = await desktop.newPage();
+      watch(page);
+      await page.goto(`${BASE}/letters/use-signal/`, { waitUntil: "load" });
+      await page.mouse.wheel(0, 900);
+      await page.waitForFunction(() => document.documentElement.hasAttribute("data-barhide"));
+      await page.waitForTimeout(400);
+      const bottom = () => page.$eval(".topbar", (b) => b.getBoundingClientRect().bottom);
+      expect((await bottom()) <= 0, "the bar did not hide while scrolling down");
+      await page.keyboard.press("Tab");
+      await page.waitForTimeout(400);
+      const inBar = await page.evaluate(() => !!document.activeElement.closest(".topbar"));
+      expect(inBar, "Tab did not reach the top bar");
+      expect((await bottom()) > 0, "the bar stays hidden while focused");
+      await page.goto(`${BASE}/dances/`, { waitUntil: "load" });
+      await page.focus("[data-dance]");
+      await page.keyboard.press("Enter");
+      const outline = await page.$eval("[data-dance-close]", (b) => [
+        b === document.activeElement,
+        getComputedStyle(b).outlineStyle,
+      ]);
+      expect(outline.join() === "true,solid", `close button: focused, outline = ${outline}`);
+      await page.close();
+    });
 
     await check(
       "dances: on a phone a card asks for full screen on an element that may have it",

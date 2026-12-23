@@ -1,0 +1,46 @@
+# The checks Claude's pre-commit hook runs, plus the browser smoke test, for every pull
+# request and every push to main (CMS saves included). Railway deploys on its own: turn on
+# "Wait for CI" there to hold back a commit that fails here (README → Deploying on Railway).
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22 # as in the Dockerfile
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      # Not the content: text typed in the CMS need not match Prettier's Markdown style.
+      - run: npx prettier --check . '!src/content/**' '!src/data/**'
+      - run: npm test
+      - run: npm run build
+        env:
+          SITE_URL: https://example.com
+
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Not a dependency of the site (see tests/smoke.cjs), so it is installed here.
+      - run: npm install --no-save playwright@1.63.0
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:smoke

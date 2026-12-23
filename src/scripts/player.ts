@@ -5,7 +5,8 @@
 // starts with both decks folded away (the music itself keeps playing).
 //
 // Other scripts can pause the music and have it pick up again later by dispatching
-// "music:hold" / "music:resume" on window (the dance videos do this).
+// "music:hold" / "music:resume" on window (the dance videos do this). In between they may
+// also take over the media keys; "music:resume" hands those back to the player.
 //
 // Analytics events (src/scripts/track.ts): "player-open" and "next-open" when a deck is
 // opened; "play", "next-track" and "previous-track" when the visitor presses those (on
@@ -144,7 +145,8 @@ function initPlayer() {
   deck.querySelector("[data-prev]")?.addEventListener("click", prev);
   deck.querySelector("[data-next]")?.addEventListener("click", next);
   // The same controls on the lock screen, headphones and media keys.
-  if ("mediaSession" in navigator) {
+  const claimMediaKeys = () => {
+    if (!("mediaSession" in navigator)) return;
     const ms = navigator.mediaSession;
     const t = tracks[idx];
     ms.metadata = new MediaMetadata({ title: t.title, artist: t.artist });
@@ -154,7 +156,8 @@ function initPlayer() {
       ms.setActionHandler("previoustrack", prev);
       ms.setActionHandler("nexttrack", next);
     }
-  }
+  };
+  claimMediaKeys();
   range.addEventListener("input", () => {
     const v = Number(range.value) / 1000;
     showProgress(v);
@@ -185,6 +188,7 @@ function initPlayer() {
     }
   });
   window.addEventListener("music:resume", () => {
+    claimMediaKeys();
     if (!held) return;
     held = false;
     if (audio.paused) audio.play().catch(() => {});
