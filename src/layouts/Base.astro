@@ -52,6 +52,8 @@ const personJsonLd =
         "@context": "https://schema.org",
         "@type": "Person",
         name: NAME,
+        // The spelling without the diacritic, as people often type it.
+        alternateName: "Arian Sajina",
         url: new URL("/", Astro.site).href,
         image: absolute(PORTRAIT),
         jobTitle: "Dancer and performer",
