@@ -179,6 +179,34 @@ async function main() {
       await page.close();
     });
 
+    await check("landing: reduced motion gets the still and never loads the video", async () => {
+      for (const reducedMotion of ["reduce", "no-preference"]) {
+        const context = await browser.newContext({ reducedMotion });
+        const page = await context.newPage();
+        watch(page);
+        const asked = { video: false, still: false };
+        page.on("request", (r) => {
+          if (r.url().endsWith("-still.png")) asked.still = true;
+          else if (/\/landing\/.*\.(mp4|webm)$/.test(r.url())) asked.video = true;
+        });
+        // Both ways in: directly, and through the client router.
+        for (const viaRouter of [false, true]) {
+          await page.goto(`${BASE}${viaRouter ? "/works/" : "/"}`, { waitUntil: "load" });
+          asked.video = asked.still = false;
+          if (viaRouter) await navigate(page, ".topbar [data-back]");
+          else await page.reload({ waitUntil: "load" });
+          await page.waitForTimeout(500);
+          const reduce = reducedMotion === "reduce";
+          const how = `${reducedMotion}, ${viaRouter ? "client router" : "direct"}`;
+          expect(asked.video === !reduce, `${how}: video requested = ${asked.video}`);
+          // The router's visit may take the still from the cache, without a request.
+          if (!viaRouter)
+            expect(asked.still === reduce, `${how}: still requested = ${asked.still}`);
+        }
+        await context.close();
+      }
+    });
+
     await check(
       "dances: a card opens the dialog after client-side navigation, stays in the browser on a desktop; close closes it",
       async () => {

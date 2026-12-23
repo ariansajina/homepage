@@ -133,12 +133,15 @@ upgrade, change the version and its `integrity` hash there (the command is in th
    scripts/encode-media.sh audio ~/Music/track.wav music/track      # track.mp3
    scripts/encode-media.sh image ~/Pictures/me.heic about/arian     # arian.jpg
    scripts/encode-media.sh bg    background.webm landing/background # .webm + .mp4 loop
-   scripts/encode-media.sh dither juga.mp4 landing/juga-frame 640:554:0:233
+   scripts/encode-media.sh dither juga.mp4 landing/juga-coast 640:554:0:233 public/landing/coast-mask.png
    ```
    `dither` is for 1-bit dithered footage like the landing video (dots of 2x2 pixels). The
    crop keeps only what the landing frame shows: the frame's aspect ratio (the mask's,
-   1490:1290) at `background.position` (40% down), in half-size pixels. That example turns
-   the 65 MB `landing/juga.mp4` into a 23 MB `landing/juga-frame.mp4` with every dot intact.
+   1490:1290) at `background.position` (40% down), in half-size pixels. The
+   mask (optional) leaves white what the coastline hides anyway, so encode again if the mask
+   changes. That example turns the 65 MB `landing/juga.mp4` into a 15 MB
+   `landing/juga-coast.mp4` with every visible dot intact, plus `landing/juga-coast-still.png`,
+   shown instead of the video to visitors who prefer reduced motion.
    Videos are H.264 MP4 with "faststart", so playback starts immediately; R2 serves byte
    ranges, so seeking works.
 2. **Reference** the key in content (`video: dances/solo.mp4`, `poster: dances/solo-poster.jpg`).
@@ -164,7 +167,8 @@ Files the site expects in the bucket:
 - The keys named in the pages themselves:
 
 ```
-landing/juga-frame.mp4      # src/config/landing.yaml
+landing/juga-coast.mp4      # src/config/landing.yaml
+landing/juga-coast-still.png
 about/arian.png
 share/arian.png
 letters/email.png

@@ -1,6 +1,6 @@
 // The landing background video never stops: restart it if it ends or gets paused (some
 // browsers pause muted background video to save power), unless the visitor prefers
-// reduced motion.
+// reduced motion (they get a still: see src/pages/index.astro).
 
 import { onPageLoad } from "./page-load";
 

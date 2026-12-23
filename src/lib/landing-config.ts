@@ -31,6 +31,7 @@ const schema = z.object({
   }),
   background: z.object({
     video: z.object({ webm: z.string().optional(), mp4: z.string().optional() }),
+    still: z.string().min(1),
     position: z.string().default("50% 40%"),
     mask: z.string().startsWith("/"),
   }),
