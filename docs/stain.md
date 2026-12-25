@@ -107,8 +107,8 @@ pieces takes no time.
 So the spreading time is `growSeconds − restSeconds`, and the whole show takes
 `delaySeconds + growSeconds` (9 + 180 s by default).
 
-Visitors who prefer reduced motion get no stain: the cover is hidden and the video
-paused.
+Visitors who prefer reduced motion get no stain: the cover is hidden and a
+still image takes the video's place.
 
 ## Settings
 

@@ -16,13 +16,17 @@ const entries = landing.menu
     words: e.words.map((w) => w.toLowerCase()),
   }));
 const scramble = { words: entries.map((e) => e.words), timing: landing.scramble };
-const { video, mask } = landing.background;
+const { video, still, mask } = landing.background;
 // The stain grid follows the mask's aspect ratio.
 const grid = {
   width: landing.stain.resolution,
   height: Math.round((landing.stain.resolution * maskSize.height) / maskSize.width),
 };
-const frameStyle = `--mask: url('${mask}'); --video-pos: ${landing.background.position}; --aspect: ${maskSize.width} / ${maskSize.height}`;
+const frameStyle = `--mask: url('${mask}'); --still: url('${media(still)}'); --video-pos: ${landing.background.position}; --aspect: ${maskSize.width} / ${maskSize.height}`;
+// Visitors who prefer reduced motion match no source, so the video never loads; the CSS
+// shows the still instead. (A browser too old for `media` on a video's source loads it,
+// and landing-video.ts keeps it paused.)
+const motionOk = "(prefers-reduced-motion: no-preference)";
 ---
 
 <Base description="Arian Šajina, Croatian dancer and performer based in Copenhagen.">
@@ -38,8 +42,8 @@ const frameStyle = `--mask: url('${mask}'); --video-pos: ${landing.background.po
       tabindex="-1"
       data-bg-video
     >
-      {video.webm && <source src={media(video.webm)} type="video/webm" />}
-      {video.mp4 && <source src={media(video.mp4)} type="video/mp4" />}
+      {video.webm && <source src={media(video.webm)} type="video/webm" media={motionOk} />}
+      {video.mp4 && <source src={media(video.mp4)} type="video/mp4" media={motionOk} />}
     </video>
     <canvas
       class="bgc"
@@ -102,6 +106,11 @@ const frameStyle = `--mask: url('${mask}'); --video-pos: ${landing.background.po
     mask-size: 100% 100%;
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bgv {
+      background: var(--still) var(--video-pos, 50% 40%) / cover no-repeat;
+    }
   }
   .menu {
     position: relative;

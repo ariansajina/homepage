@@ -33,13 +33,17 @@ scramble:
 # ---- Background --------------------------------------------------------------
 background:
   # Keys in the R2 bucket (served from public/media/ in local dev).
-  # juga-frame.mp4 is landing/juga.mp4 cut to the frame's shape at "50% 40%" and
-  # re-encoded at a third of the size (scripts/encode-media.sh dither; see README → Media).
+  # juga-coast.mp4 is landing/juga.mp4 cut to the frame's shape at "50% 40%", with what the
+  # mask below hides left white (scripts/encode-media.sh dither; see README → Media).
+  # Changing the mask or the position means encoding it again.
   video:
-    mp4: landing/juga-frame.mp4
+    mp4: landing/juga-coast.mp4
+  # Shown instead of the video to visitors who prefer reduced motion (they never load the
+  # video). The same encode command makes it, from the first frame.
+  still: landing/juga-coast-still.png
   # Which part of the video shows through the mask (CSS object-position: x y). The video
   # is cropped to the mask's shape, so this slides it around inside the frame. A video
-  # already cut to the frame's shape (like juga-frame.mp4) fills it exactly: no effect.
+  # already cut to the frame's shape (like juga-coast.mp4) fills it exactly: no effect.
   position: "50% 40%"
   # The coastline mask, applied to the video at runtime: white/opaque shows the video,
   # transparent hides it. Lives in public/ (same origin) because the stain reads its
